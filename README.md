@@ -5,8 +5,12 @@ no employer IP, no auto-submit, ever.** Chosen by Divya 2026-12-24 as personal
 @sayanadivya project #2 (product end-to-end, FDE approach); project #1 is the
 QA-specific ai-qa-assistant. Private repo: `sayanadivya/clinic-ops-copilot`.
 
-**Start here:** [docs/overview.html](docs/overview.html) (visual overview,
-standalone, no external assets) ·
+**Start here:** [docs/overview.html](docs/overview.html) (product landing page +
+interactive synthetic demo — inbox triage, prior-auth checklist, approval/audit
+mock; standalone inline CSS/JS, no external assets, open it in any browser) ·
+[docs/free-stack-and-deployment-plan.md](docs/free-stack-and-deployment-plan.md)
+(real product at $0: verified free tiers, Cloudflare-first plan, **no real PHI
+on free tiers** — HIPAA/BAA gate before any clinic) ·
 [docs/research-update-2026-12-24.md](docs/research-update-2026-12-24.md)
 (2026-12-24 research/work summary, Monday 2026-12-28 laptop setup, open
 decisions) · [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
@@ -56,8 +60,9 @@ python3 scripts/run_evals.py            # golden-set smoke score (not a quality 
 9. [09 — Demo script](docs/09-demo-script.md)
 10. [10 — Decisions](docs/10-decisions.md)
 
-Plus: [Research update — 2026-12-24](docs/research-update-2026-12-24.md) ·
-[Overview (HTML)](docs/overview.html)
+Plus: [Free stack & deployment plan](docs/free-stack-and-deployment-plan.md) ·
+[Research update — 2026-12-24](docs/research-update-2026-12-24.md) ·
+[Overview / landing + demo (HTML)](docs/overview.html)
 
 ## Safety / approval (hard rules)
 - Synthetic cases only; PII-pattern input is flagged and blocked from export.
@@ -71,13 +76,17 @@ Plus: [Research update — 2026-12-24](docs/research-update-2026-12-24.md) ·
 
 ## Status
 Starter built 2026-12-24: both modules, shared approval gate + audit log,
-14 tests passing, eval smoke runs. Nothing deployed, published, or connected
-to any account. Snapshot pushes to the private GitHub repo; local git history
-is the full record.
+14 tests passing, eval smoke runs. Landing/demo page
+([docs/overview.html](docs/overview.html)) and $0 deployment plan
+([docs/free-stack-and-deployment-plan.md](docs/free-stack-and-deployment-plan.md))
+added 2026-12-24 — plan only: nothing deployed, published, signed up for, or
+connected to any account. Snapshot pushes to the private GitHub repo; local
+git history is the full record.
 
 ## Next steps
-1. Week of 2026-12-28 laptop session: stack/provider decision, hours across
-   QA + Clinic + Tiroo, record in [docs/10](docs/10-decisions.md).
+1. Week of 2026-12-28 laptop session: stack/provider decision, whether to
+   publish the synthetic demo on Cloudflare Pages (free-stack plan §10),
+   hours across QA + Clinic + Tiroo, record in [docs/10](docs/10-decisions.md).
 2. FDE discovery: clinic user interviews using
    [docs/03](docs/03-user-personas-and-interview-guide.md) script.
 3. MVP build per [docs/04](docs/04-product-requirements.md); evals before/after

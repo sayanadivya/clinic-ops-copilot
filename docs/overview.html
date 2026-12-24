@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinic Ops Copilot — Overview</title>
-<meta name="description" content="A human-gated copilot for small clinics: inbox triage plus prior-auth / denial packets. Synthetic data only, no PHI, no auto-submit.">
+<title>Clinic Ops Copilot — Inbox triage &amp; prior-auth packets, human-gated</title>
+<meta name="description" content="A human-gated copilot for small clinics: inbox triage plus prior-auth / denial packets. Interactive synthetic demo — no PHI, no auto-submit.">
 <style>
   :root{
-    --ink:#16303a; --muted:#55707c; --teal:#0e7c86; --teal-dark:#0a5c64;
+    --ink:#132e38; --muted:#52707c; --teal:#0e7c86; --teal-dark:#0a5c64;
     --teal-soft:#e6f4f5; --blue:#2b6cb0; --blue-soft:#eaf2fa;
-    --amber:#9a6a12; --amber-soft:#fdf3dd; --rose:#a63d50; --rose-soft:#fbeef0;
+    --amber:#8a5f0e; --amber-soft:#fdf3dd; --rose:#a63d50; --rose-soft:#fbeef0;
+    --green:#1d7a4f; --green-soft:#e7f5ee;
     --line:#d8e6ea; --card:#ffffff; --bg:#f4f9fa; --radius:16px;
-    --shadow:0 10px 30px rgba(14,80,92,.10);
+    --shadow:0 10px 30px rgba(14,80,92,.10); --shadow-lg:0 24px 60px rgba(10,60,72,.18);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -19,25 +20,67 @@
        color:var(--ink);background:var(--bg);line-height:1.6}
   a{color:var(--teal-dark);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 64px}
 
-  header.hero{background:linear-gradient(135deg,#0a5c64 0%,#0e7c86 55%,#2b6cb0 130%);
-    color:#fff;padding:56px 0 48px;margin-bottom:36px}
-  .hero .wrap{padding-bottom:0}
-  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;opacity:.85;margin:0 0 10px}
-  h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:0 0 14px;font-weight:800}
-  .lede{font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:44em;margin:0 0 24px;opacity:.96}
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--ink)}
+  .logo .mark{width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .topbar nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .topbar nav a{color:var(--ink);font-weight:600;font-size:.95rem}
+  .topbar .cta{background:var(--teal);color:#fff !important;padding:8px 18px;border-radius:999px}
+  .topbar .cta:hover{background:var(--teal-dark);text-decoration:none}
+  @media(max-width:720px){.topbar nav a:not(.cta){display:none}}
+
+  /* Hero */
+  header.hero{background:linear-gradient(135deg,#084a51 0%,#0e7c86 55%,#2b6cb0 135%);
+    color:#fff;padding:60px 0 56px;margin-bottom:40px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;opacity:.88;margin:0 0 12px}
+  h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.1;margin:0 0 16px;font-weight:800}
+  h1 .accent{color:#bfeef2}
+  .lede{font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:36em;margin:0 0 26px;opacity:.97}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .btn{display:inline-block;font-weight:700;padding:12px 24px;border-radius:999px;font-size:1rem;
+    border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-light{background:#fff;color:var(--teal-dark)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+  .btn:hover{text-decoration:none;opacity:.93}
   .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
   .badges li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
-    padding:5px 13px;border-radius:999px;font-size:.86rem;font-weight:600}
-  .hero nav{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
-  .hero nav a{background:#fff;color:var(--teal-dark);font-weight:700;padding:9px 18px;border-radius:999px;font-size:.94rem}
-  .hero nav a.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
-  .hero nav a:hover{text-decoration:none;opacity:.92}
+    padding:5px 13px;border-radius:999px;font-size:.85rem;font-weight:600}
 
-  h2{font-size:1.55rem;margin:44px 0 6px;font-weight:800}
+  /* Product mock in hero */
+  .mock{background:#fff;color:var(--ink);border-radius:20px;box-shadow:var(--shadow-lg);
+    padding:20px;font-size:.92rem}
+  .mock-head{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);
+    padding-bottom:12px;margin-bottom:12px;font-weight:800}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .mock-head .synthetic{margin-left:auto;font-size:.72rem;font-weight:800;letter-spacing:.08em;
+    text-transform:uppercase;background:var(--amber-soft);color:var(--amber);
+    padding:3px 10px;border-radius:999px}
+  .queue-item{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);
+    border-radius:12px;margin-bottom:9px}
+  .queue-item p{margin:0;color:#33525e}
+  .queue-item small{color:var(--muted)}
+  .pill{flex:0 0 auto;font-size:.72rem;font-weight:800;letter-spacing:.05em;
+    padding:3px 9px;border-radius:999px;margin-top:2px}
+  .pill.p0{background:var(--rose-soft);color:var(--rose)}
+  .pill.p2{background:var(--amber-soft);color:var(--amber)}
+  .pill.p3{background:var(--blue-soft);color:var(--blue)}
+  .pill.done{background:var(--green-soft);color:var(--green)}
+  .mock-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:12px}
+
+  h2{font-size:1.6rem;margin:48px 0 6px;font-weight:800}
   h2 .kicker{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
-  .sub{color:var(--muted);margin:0 0 20px;max-width:52em}
+  .sub{color:var(--muted);margin:0 0 20px;max-width:54em}
   h3{margin:0 0 8px;font-size:1.12rem}
 
   .grid{display:grid;gap:18px}
@@ -50,7 +93,6 @@
   .tag.teal{background:var(--teal-soft);color:var(--teal-dark)}
   .tag.blue{background:var(--blue-soft);color:var(--blue)}
   .tag.amber{background:var(--amber-soft);color:var(--amber)}
-  .tag.rose{background:var(--rose-soft);color:var(--rose)}
   .card p{margin:0 0 12px;color:#33525e}
   .card ul{margin:0;padding-left:1.15em;color:#33525e}
   .card li{margin:5px 0}
@@ -68,7 +110,7 @@
   th,td{text-align:left;padding:13px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
   th{background:var(--teal-soft);color:var(--teal-dark);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
   tr:last-child td{border-bottom:none}
-  td:first-child{font-weight:650;white-space:nowrap}
+  td:first-child{font-weight:650}
   .table-scroll{overflow-x:auto;border-radius:var(--radius)}
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:20px}
@@ -76,6 +118,66 @@
     padding:20px;text-align:center;box-shadow:var(--shadow)}
   .stat b{display:block;font-size:1.9rem;color:var(--teal-dark);line-height:1.1}
   .stat span{color:var(--muted);font-size:.9rem}
+
+  /* Interactive demo */
+  .demo-banner{background:var(--amber-soft);border:1.5px solid #ecd9a8;border-radius:12px;
+    padding:14px 18px;color:#5c4a14;margin-bottom:20px}
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media(max-width:960px){.demo-grid{grid-template-columns:1fr}}
+  .demo-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px}
+  .demo-panel h3{font-size:1.2rem}
+  .demo-panel .hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .preset{font-family:inherit;font-size:.86rem;font-weight:650;cursor:pointer;
+    background:var(--teal-soft);color:var(--teal-dark);border:1.5px solid var(--line);
+    padding:6px 13px;border-radius:999px}
+  .preset:hover{border-color:var(--teal)}
+  .preset[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+  label.field{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+  textarea,input[type="text"]{width:100%;font-family:inherit;font-size:.96rem;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbfdfe}
+  textarea{resize:vertical;min-height:84px}
+  textarea:focus,input[type="text"]:focus{border-color:var(--teal);outline:none;
+    box-shadow:0 0 0 3px var(--teal-soft)}
+  .btn-primary{background:var(--teal);color:#fff;border:none}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-primary:disabled,.btn-secondary:disabled{background:#c9d8dd;color:#5d767f;cursor:not-allowed;opacity:1}
+  .btn-secondary{background:#fff;color:var(--teal-dark);border:1.5px solid var(--teal)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .result{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:16px;display:none}
+  .result.show{display:block}
+  .result.urgent{border-color:#eec3cb;background:var(--rose-soft)}
+  .result.ok{border-color:#bfe3d2;background:var(--green-soft)}
+  .result .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .result p{margin:6px 0;color:#33525e}
+  .alert{display:none;margin-top:14px;border-radius:12px;padding:12px 15px;font-weight:600}
+  .alert.show{display:block}
+  .alert.block{background:var(--rose-soft);border:1.5px solid #eec3cb;color:var(--rose)}
+  .alert.info{background:var(--blue-soft);border:1.5px solid #c4daf2;color:var(--blue)}
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;
+    border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fbfdfe}
+  .checklist input{width:19px;height:19px;margin-top:2px;accent-color:var(--teal);flex:0 0 auto}
+  .checklist label{cursor:pointer}
+  .checklist small{display:block;color:var(--muted)}
+  .meter{height:14px;background:#e3eef1;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+  .meter > div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--blue));
+    border-radius:999px;transition:width .35s ease}
+  .score-line{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem}
+  .missing{color:var(--rose);font-weight:650}
+  .complete-msg{color:var(--green);font-weight:700}
+  .case-fields{width:100%;border-collapse:collapse;font-size:.93rem;margin-bottom:16px}
+  .case-fields td{padding:8px 10px;border-bottom:1px solid var(--line)}
+  .case-fields td:first-child{font-weight:700;white-space:nowrap;width:38%}
+  .cite{color:var(--muted);font-size:.82rem;white-space:nowrap}
+  .audit{background:#0e2a33;color:#d7edf1;border-radius:var(--radius);padding:22px 24px;
+    box-shadow:var(--shadow);margin-top:18px}
+  .audit h3{color:#fff}
+  .audit .hint{color:#9fc3cc;font-size:.9rem;margin:0 0 12px}
+  .audit ol{margin:0;padding-left:1.4em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+    font-size:.86rem;line-height:1.9;word-break:break-word}
+  .audit .empty{color:#9fc3cc;font-family:inherit}
 
   .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
   .doc{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
@@ -91,43 +193,85 @@
   code{background:var(--teal-soft);padding:1px 7px;border-radius:6px;
     font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;color:var(--teal-dark)}
   .note{background:var(--amber-soft);border:1px solid #ecd9a8;border-radius:12px;padding:14px 18px;color:#5c4a14}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+  summary{font-weight:750;cursor:pointer}
+  details p{color:#33525e;margin:10px 0 2px}
   footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
-  @media print{header.hero{background:#fff;color:var(--ink)} .hero nav{display:none}
-    .card,.doc,table,.stat{box-shadow:none}}
+  @media print{.topbar,.hero-ctas{display:none} header.hero{background:#fff;color:var(--ink)}
+    .card,.doc,table,.stat,.demo-panel{box-shadow:none}}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<div class="topbar">
   <div class="wrap">
-    <p class="eyebrow">Portfolio-first FDE product · Working name</p>
-    <h1>Clinic Ops Copilot</h1>
-    <p class="lede">A human-gated copilot for small clinics that triages the clinic inbox
-      and builds prior-auth / denial packets — so staff spend time on patients, not paperwork.</p>
-    <ul class="badges">
-      <li>Synthetic data only</li>
-      <li>No PHI, ever</li>
-      <li>No employer IP</li>
-      <li>No auto-submit</li>
-      <li>Human approval gate</li>
-      <li>Audit log</li>
-    </ul>
-    <nav>
-      <a href="../README.md">README</a>
-      <a href="research-update-2026-12-24.md">Research update · 2026-12-24</a>
-      <a class="ghost" href="#documents">Documents 01–10</a>
-      <a class="ghost" href="#monday">Monday setup</a>
-      <a class="ghost" href="#decisions">Open decisions</a>
+    <span class="logo"><span class="mark" aria-hidden="true">✚</span> Clinic Ops Copilot</span>
+    <nav aria-label="Page">
+      <a href="#product">Product</a>
+      <a href="#demo">Live demo</a>
+      <a href="#safety">Safety</a>
+      <a href="#free-stack">Free stack</a>
+      <a href="#documents">Docs</a>
+      <a class="cta" href="#demo">Try the synthetic demo</a>
     </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">For small clinics · Working name · Portfolio-first FDE product</p>
+      <h1>The clinic inbox and prior-auth queue, <span class="accent">handled — with a human always in charge.</span></h1>
+      <p class="lede">Clinic Ops Copilot triages patient messages by urgency and builds
+        prior-auth / denial packets with cited fields and a completeness checklist —
+        then stops. A named human approves every send and every export. Nothing
+        auto-submits, ever.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#demo">▶ Try the interactive demo</a>
+        <a class="btn btn-ghost" href="free-stack-and-deployment-plan.md">Free-stack plan ($0)</a>
+      </div>
+      <ul class="badges">
+        <li>Synthetic data only</li>
+        <li>No PHI, ever</li>
+        <li>No auto-submit</li>
+        <li>Human approval gate</li>
+        <li>Audit log</li>
+        <li>Runs at $0</li>
+      </ul>
+    </div>
+    <div class="mock" aria-label="Preview of a triaged synthetic inbox">
+      <div class="mock-head">
+        <span class="dot" style="background:#e0657a"></span>
+        <span class="dot" style="background:#e8b64c"></span>
+        <span class="dot" style="background:#4cb98a"></span>
+        &nbsp;Inbox queue — priority order
+        <span class="synthetic">Synthetic</span>
+      </div>
+      <div class="queue-item"><span class="pill p0">P0 URGENT</span>
+        <p>“Fever 103 since last night, getting worse.”<br>
+        <small>→ Nurse queue now · draft reply ready for review</small></p></div>
+      <div class="queue-item"><span class="pill p2">P2 BILLING</span>
+        <p>“Why was my MRI prior auth denied?”<br>
+        <small>→ Front desk · packet checklist opened</small></p></div>
+      <div class="queue-item"><span class="pill p3">P3 SCHEDULING</span>
+        <p>“Can I move Tuesday's appointment to Friday?”<br>
+        <small>→ Front desk · draft reply ready</small></p></div>
+      <div class="queue-item"><span class="pill done">APPROVED</span>
+        <p>Denial packet — MRI lumbar spine<br>
+        <small>Reviewer + timestamp recorded · audit entry written</small></p></div>
+      <div class="mock-foot"><span>Export blocked until a human approves</span><span>0 PHI · 0 auto-sends</span></div>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
 
-  <h2><span class="kicker">The product</span>Two modules, one shared safety system</h2>
+  <h2 id="product"><span class="kicker">The product</span>Two modules, one shared safety system</h2>
   <p class="sub">Chosen by Divya on 2026-12-24: combine both finalists into one product for
     small clinics (roughly 5–50 providers), as personal @sayanadivya project #2.
-    Private repo: <code>sayanadivya/clinic-ops-copilot</code>.</p>
+    Private repo: <code>sayanadivya/clinic-ops-copilot</code>. Try both modules below —
+    the demo runs entirely in your browser on synthetic cases.</p>
 
   <div class="grid two">
     <section class="card">
@@ -165,6 +309,108 @@
     <div class="step">Export + audit log<small>SHA-256 chained</small></div>
   </div>
 
+  <h2 id="demo"><span class="kicker">Interactive demo</span>Try it — synthetic cases only</h2>
+  <p class="sub">This is the real product loop, running client-side with the same rules as
+    the Python core in this repo (rule-based mock, no AI key, nothing leaves your browser).
+    Approve actions write to the mock audit log at the bottom of the demo.</p>
+  <div class="demo-banner" role="note"><strong>Synthetic demo — no PHI.</strong>
+    Use the preset cases, or type made-up text only. Do not paste real patient
+    information: PII-pattern input (SSN, phone, email) is blocked, exactly as in the core.
+    Nothing you type is sent or stored anywhere.</div>
+
+  <div class="demo-grid">
+    <!-- Module 1: inbox triage -->
+    <section class="demo-panel" aria-labelledby="triage-title">
+      <span class="tag teal">Module 1 · Live</span>
+      <h3 id="triage-title">Inbox triage</h3>
+      <p class="hint">Pick a synthetic message (or edit the text), run triage, then
+        approve the draft as a named reviewer.</p>
+      <div class="preset-row" role="group" aria-label="Synthetic message presets">
+        <button type="button" class="preset" data-preset="urgent" aria-pressed="false">Urgent symptoms</button>
+        <button type="button" class="preset" data-preset="billing" aria-pressed="false">Billing / denial</button>
+        <button type="button" class="preset" data-preset="scheduling" aria-pressed="false">Reschedule</button>
+        <button type="button" class="preset" data-preset="general" aria-pressed="false">General question</button>
+      </div>
+      <label class="field" for="inbox-text">Synthetic message</label>
+      <textarea id="inbox-text" rows="3">I have had a fever 103 since last night and it is getting worse. What should I do?</textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="triage-run">Run triage</button>
+      </div>
+      <div class="alert block" id="triage-block" role="alert"></div>
+      <div class="result" id="triage-result" aria-live="polite">
+        <div class="meta" id="triage-meta"></div>
+        <p id="triage-route"></p>
+        <p id="triage-signals"></p>
+        <label class="field" for="triage-draft">Draft reply — human edits before any send</label>
+        <textarea id="triage-draft" rows="3"></textarea>
+        <label class="field" for="triage-reviewer">Reviewer name (required to approve)</label>
+        <input type="text" id="triage-reviewer" placeholder="e.g. Alex R., front desk" autocomplete="off">
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="triage-approve" disabled>Approve draft &amp; log it</button>
+        </div>
+        <p id="triage-status"></p>
+      </div>
+    </section>
+
+    <!-- Module 2: prior-auth checklist -->
+    <section class="demo-panel" aria-labelledby="packet-title">
+      <span class="tag blue">Module 2 · Live</span>
+      <h3 id="packet-title">Prior-auth / denial packet</h3>
+      <p class="hint">One synthetic denial case, every field cited to its source line.
+        Attach the required documents — export stays blocked until the packet is
+        complete <em>and</em> a named reviewer approves.</p>
+      <table class="case-fields" aria-label="Synthetic case fields with citations">
+        <tr><td>Payer</td><td>Example Health Plan</td><td class="cite">source L2</td></tr>
+        <tr><td>Service</td><td>MRI lumbar spine</td><td class="cite">source L3</td></tr>
+        <tr><td>CPT / ICD-10</td><td>72148 / M54.5</td><td class="cite">source L4–L5</td></tr>
+        <tr><td>Denial reason</td><td>Missing clinical notes</td><td class="cite">source L6</td></tr>
+        <tr><td>Appeal deadline</td><td>2027-01-15</td><td class="cite">source L7</td></tr>
+        <tr><td>Member ID</td><td>SYN-1001 (synthetic)</td><td class="cite">source L8</td></tr>
+      </table>
+      <div class="score-line"><span>Packet completeness</span><span id="packet-score">0%</span></div>
+      <div class="meter" aria-hidden="true"><div id="packet-meter"></div></div>
+      <p id="packet-missing" class="missing" aria-live="polite"></p>
+      <ul class="checklist" id="packet-checklist">
+        <li><input type="checkbox" id="doc-clinical_notes">
+          <label for="doc-clinical_notes"><strong>Clinical notes</strong>
+          <small>The denial reason — required for appeal</small></label></li>
+        <li><input type="checkbox" id="doc-order">
+          <label for="doc-order"><strong>Provider order</strong>
+          <small>Signed order for MRI lumbar spine (CPT 72148)</small></label></li>
+        <li><input type="checkbox" id="doc-eligibility_check">
+          <label for="doc-eligibility_check"><strong>Eligibility check</strong>
+          <small>Coverage verified for member SYN-1001</small></label></li>
+        <li><input type="checkbox" id="doc-payer_policy_excerpt">
+          <label for="doc-payer_policy_excerpt"><strong>Payer policy excerpt</strong>
+          <small>Synthetic excerpt only — no copyrighted policy text</small></label></li>
+      </ul>
+      <label class="field" for="packet-draft">Draft appeal letter — administrative, human-owned</label>
+      <textarea id="packet-draft" rows="5">Dear Example Health Plan,
+
+We are appealing the denial for MRI lumbar spine (CPT 72148, ICD-10 M54.5) for synthetic member SYN-1001. Denial reason cited: missing clinical notes. The attached packet includes the items checked above. Appeal deadline: 2027-01-15.
+
+[DRAFT — a named human reviewer must verify every field before submission. No auto-submit.]</textarea>
+      <label class="field" for="packet-reviewer">Reviewer name (required to approve)</label>
+      <input type="text" id="packet-reviewer" placeholder="e.g. Sam K., prior-auth specialist" autocomplete="off">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="packet-approve" disabled>Approve packet</button>
+        <button type="button" class="btn btn-secondary" id="packet-export" disabled>Export synthetic packet (.txt)</button>
+      </div>
+      <p id="packet-status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="audit" aria-labelledby="audit-title">
+    <h3 id="audit-title">Approval &amp; audit log (mock)</h3>
+    <p class="hint">Every approval above appends a hash-chained entry here — the same
+      concept as the core's SHA-256 audit log, mocked in-browser for this demo.
+      It resets on reload and is not a compliance record.</p>
+    <ol id="audit-list"><li class="empty">No entries yet — run triage or complete the packet and approve.</li></ol>
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="demo-reset">Reset demo</button>
+    </div>
+  </section>
+
   <h2><span class="kicker">Why it matters</span>Problems → solutions</h2>
   <p class="sub">Evidence and full problem statements:
     <a href="02-user-problems-and-solutions.md">02 — User problems and solutions</a>;
@@ -184,7 +430,7 @@
   </table>
   </div>
 
-  <h2><span class="kicker">Trust by design</span>Approval &amp; audit</h2>
+  <h2 id="safety"><span class="kicker">Trust by design</span>Approval &amp; audit</h2>
   <p class="sub">The differentiator is human-gated trust, not raw AI. Detail:
     <a href="06-production-readiness.md">06 — Production readiness</a> ·
     <a href="07-security-and-compliance.md">07 — Security and compliance</a> ·
@@ -215,15 +461,40 @@
     <div class="stat"><b>14</b><span>tests passing (stdlib only, $0)</span></div>
     <div class="stat"><b>12</b><span>synthetic golden eval items<br>(8 prior-auth + 4 triage)</span></div>
     <div class="stat"><b>2</b><span>modules, one safety system</span></div>
+    <div class="stat"><b>$0</b><span>demo running cost (free tiers)</span></div>
     <div class="stat"><b>0</b><span>PHI · auto-submits · deploys</span></div>
   </div>
-  <p class="sub" style="margin-top:16px">Run it:
+  <p class="sub" style="margin-top:16px">Run the core yourself:
     <code>python3 -m unittest discover -s tests</code> ·
     <code>python3 scripts/demo.py</code> ·
     <code>python3 scripts/run_evals.py</code>
     (eval output is a smoke score, not a quality claim).</p>
 
-  <h2 id="documents"><span class="kicker">In this repo only</span>Documents 01–10</h2>
+  <h2 id="free-stack"><span class="kicker">Real product, $0 to run the demo</span>Free stack &amp; deployment</h2>
+  <p class="sub">Full plan with verified December 2026 limits and source URLs:
+    <a href="free-stack-and-deployment-plan.md">Free stack &amp; deployment plan</a>.
+    Headline rule: <strong>the free stack hosts a synthetic demo only — no real PHI on
+    free tiers.</strong> A real clinic pilot is gated behind HIPAA/BAA review first.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Layer</th><th>Recommended (free)</th><th>Why / verified limit</th></tr></thead>
+    <tbody>
+      <tr><td>Landing + demo</td><td>Cloudflare Pages</td><td>500 builds/mo, unlimited static requests; commercial use OK — unlike GitHub Pages (public, not for commercial SaaS) or Vercel Hobby (non-commercial)</td></tr>
+      <tr><td>Demo API</td><td>Pages Functions / Workers</td><td>100k requests/day free, 10 ms CPU — thin API only, hard cap instead of surprise bills</td></tr>
+      <tr><td>Database (if needed)</td><td>Cloudflare D1</td><td>10 DBs, 500 MB each, 5 GB total — synthetic cases + waitlist only. Supabase free is the alternative (pauses when idle, no HIPAA claim)</td></tr>
+      <tr><td>AI</td><td>Rules mock first; Groq optional</td><td>Demo works with AI off; Groq free is rate-limited, synthetic prompts only, mock fallback</td></tr>
+      <tr><td>Monitoring / analytics</td><td>Sentry / PostHog</td><td>5k errors/mo · 1M events/mo free — scrubbed, counts only, never case text</td></tr>
+      <tr><td>Email</td><td>Resend</td><td>3k emails/mo free — waitlist only, never case content</td></tr>
+      <tr><td>Real clinic data</td><td><strong>Not on free tiers</strong></td><td>HIPAA/BAA gate: signed BAAs, security review, clinic agreement, approved budget</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:18px"><strong>Nothing is deployed yet.</strong>
+    This page is a standalone file in the repo. Publishing it (and creating any
+    accounts) happens only with Divya's approval, in the week of 2026-12-28 —
+    steps are in the <a href="free-stack-and-deployment-plan.md">free-stack plan</a>.</p>
+
+  <h2 id="documents"><span class="kicker">In this repo only</span>Documents 01–10 + plans</h2>
   <p class="sub">Start with the <a href="../README.md">README</a> and
     <a href="../SKILLS.md">SKILLS.md</a> (skills, workflows, hard rules), then:</p>
   <div class="docs">
@@ -237,12 +508,14 @@
     <a class="doc" href="08-evaluation-plan.md"><span class="num">08</span><span><b>Evaluation plan</b><span>Urgent recall first; citation accuracy; CI regression gate</span></span></a>
     <a class="doc" href="09-demo-script.md"><span class="num">09</span><span><b>Demo script</b><span>Synthetic walkthrough, export-blocked moment included</span></span></a>
     <a class="doc" href="10-decisions.md"><span class="num">10</span><span><b>Decisions</b><span>Dated record of Divya's choices</span></span></a>
+    <a class="doc" href="free-stack-and-deployment-plan.md"><span class="num">$0</span><span><b>Free stack &amp; deployment plan</b><span>Verified free tiers, no-PHI gate, $0 guardrails, Monday steps</span></span></a>
     <a class="doc" href="research-update-2026-12-24.md"><span class="num">✦</span><span><b>Research update — 2026-12-24</b><span>10 ideas scored, combine-both decision, starter, next steps</span></span></a>
   </div>
 
-  <h2 id="monday"><span class="kicker">Monday, 2026-12-28</span>Laptop setup</h2>
+  <h2 id="monday"><span class="kicker">Monday, 2026-12-28</span>Laptop setup + first publish decision</h2>
   <p class="sub">Divya's Surface Pro 7 (model 1866, 128 GB), reset fresh.
-    Full checklist: <a href="research-update-2026-12-24.md">research update</a>.</p>
+    Full checklist: <a href="research-update-2026-12-24.md">research update</a> ·
+    publish steps: <a href="free-stack-and-deployment-plan.md">free-stack plan §10</a>.</p>
   <div class="grid two">
     <section class="card">
       <span class="tag teal">Install only these first</span>
@@ -255,17 +528,17 @@
       </ol>
     </section>
     <section class="card">
-      <span class="tag blue">Then verify</span>
+      <span class="tag blue">Then verify &amp; decide</span>
       <ol class="check">
-        <li>Confirm the clone is current (this research update present) —
+        <li>Confirm the clone is current (this page + free-stack plan present) —
           snapshot pushes mean a clone can lag local commits</li>
-        <li>Check Python (<code>py --version</code>); if missing, one extra
-          install beyond the initial three — Divya's OK first</li>
-        <li><code>py -m unittest discover -s tests</code> → 14 tests OK</li>
-        <li><code>py scripts/demo.py</code> → export blocked, then approved</li>
-        <li><code>py scripts/run_evals.py</code> → eval smoke score</li>
+        <li><code>py -m unittest discover -s tests</code> → 14 tests OK;
+          <code>py scripts/demo.py</code> → export blocked, then approved</li>
+        <li>Open this page, run both demo modules end to end</li>
+        <li>Decide: publish synthetic demo to Cloudflare Pages ($0), custom
+          domain now or later, waitlist or demo-only</li>
         <li>Record decisions in <a href="10-decisions.md">10 — Decisions</a>;
-          commit locally, push only with approval</li>
+          commit locally, push/publish only with approval</li>
       </ol>
     </section>
   </div>
@@ -276,6 +549,7 @@
       <ul class="plain">
         <li><strong>MVP order</strong> — inbox triage first, or prior-auth packet first?</li>
         <li><strong>Stack / language</strong> — stay Python? Which LLM provider/harness, free tiers first?</li>
+        <li><strong>Publish the demo?</strong> — Cloudflare Pages, named-people-only or public link?</li>
         <li><strong>Demo data</strong> — headline synthetic cases; golden-set expansion (12 → 40–60)?</li>
       </ul>
     </section>
@@ -291,13 +565,314 @@
     inbox item / per submitted packet, with zero safety regressions. Urgent-escalation recall
     is the top safety metric — a missed urgent message is the worst failure.</p>
 
+  <h2><span class="kicker">Questions</span>FAQ</h2>
+  <details>
+    <summary>Is this a real product or a mockup?</summary>
+    <p>Both, honestly labelled. The core loop is real code in this repo (triage,
+      cited extraction, checklist, approval gate, audit log, 14 tests, golden evals),
+      and the demo above runs that loop in your browser. What does not exist yet:
+      a deployed service, clinic accounts, EHR/payer integrations, or any real data.
+      The <a href="free-stack-and-deployment-plan.md">free-stack plan</a> is the path
+      from here to a public synthetic demo at $0.</p>
+  </details>
+  <details>
+    <summary>Can a clinic use it with real patients?</summary>
+    <p>Not yet, and not on free tiers. Real PHI requires the HIPAA/BAA gate:
+      signed business associate agreements with every vendor touching PHI, a
+      security review, a clinic agreement, clinical-safety evaluation, and an
+      approved budget. Until then: synthetic data only, everywhere.</p>
+  </details>
+  <details>
+    <summary>Does the AI ever send or submit anything?</summary>
+    <p>No. There is no auto-submit path. Drafts are administrative, a named human
+      reviewer approves with a timestamp, incomplete packets cannot be exported,
+      and every action lands in the audit log.</p>
+  </details>
+  <details>
+    <summary>What does it cost to run?</summary>
+    <p>The demo: $0 — static hosting and optional demo services all fit verified
+      free tiers (Cloudflare Pages/Workers/D1, Sentry, PostHog, Resend), with hard
+      caps and guardrails so free stays free. A real clinic deployment is a paid,
+      budgeted decision made at the HIPAA gate, not before.</p>
+  </details>
+  <details>
+    <summary>Where does my demo input go?</summary>
+    <p>Nowhere. This page is one standalone file with no external assets, no
+      analytics, and no network calls. The audit log is a browser-side mock that
+      resets on reload.</p>
+  </details>
+
   <footer>
     Clinic Ops Copilot (working name) · Owner: Divya Sayana · Updated 2026-12-24 ·
     Synthetic data only — no PHI, no employer IP, no auto-submit, ever. ·
     <a href="../README.md">README</a> · <a href="../SKILLS.md">SKILLS.md</a> ·
+    <a href="free-stack-and-deployment-plan.md">Free-stack plan</a> ·
     <a href="research-update-2026-12-24.md">Research update</a>
   </footer>
 
 </main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- Mock audit log (hash-chained, browser only) ---------- */
+  var auditEntries = [], lastHash = "GENESIS";
+  function mockHash(str){
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++){
+      h ^= str.charCodeAt(i);
+      h = (h * 0x01000193) >>> 0;
+    }
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+  function audit(actor, action){
+    var ts = new Date().toISOString();
+    var hash = mockHash(lastHash + "|" + ts + "|" + actor + "|" + action);
+    auditEntries.push({ts:ts, actor:actor, action:action, prev:lastHash, hash:hash});
+    lastHash = hash;
+    renderAudit();
+  }
+  function renderAudit(){
+    var list = $("audit-list");
+    list.innerHTML = "";
+    if (!auditEntries.length){
+      var li = document.createElement("li");
+      li.className = "empty";
+      li.textContent = "No entries yet — run triage or complete the packet and approve.";
+      list.appendChild(li);
+      return;
+    }
+    auditEntries.forEach(function(e){
+      var li = document.createElement("li");
+      li.textContent = e.ts + " · " + e.actor + " · " + e.action +
+        " · hash " + e.hash + " (prev " + e.prev + ")";
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- PII-pattern block (mirrors core validation) ---------- */
+  var PII = [
+    {re:/\b\d{3}-\d{2}-\d{4}\b/, label:"SSN-like number"},
+    {re:/\b[\w.+-]+@[\w-]+\.[\w.]+\b/, label:"email address"},
+    {re:/\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/, label:"phone-like number"}
+  ];
+  function piiHit(text){
+    for (var i = 0; i < PII.length; i++){
+      if (PII[i].re.test(text)) return PII[i].label;
+    }
+    return null;
+  }
+
+  /* ---------- Module 1: inbox triage (mirrors src/pacopilot/triage.py) ---------- */
+  var PRESETS = {
+    urgent: "I have had a fever 103 since last night and it is getting worse. What should I do?",
+    billing: "I got a bill for my visit and my insurance claim was denied. Why was the prior auth denied?",
+    scheduling: "I need to reschedule my appointment next Tuesday and also ask about a refill.",
+    general: "What are your office hours on Saturdays, and where do I park?"
+  };
+  var RULES = [
+    {re:/(chest pain|bleeding|fever 10[3-9]|suicid|emergency|urgent)/i,
+     category:"urgent_clinical", label:"Urgent clinical", priority:"P0", pill:"p0", route:"nurse_queue"},
+    {re:/(bill|charge|insurance|claim|prior auth|denial)/i,
+     category:"billing_priorauth", label:"Billing / prior-auth", priority:"P2", pill:"p2", route:"front_desk"},
+    {re:/(appointment|reschedule|cancel|refill)/i,
+     category:"scheduling", label:"Scheduling", priority:"P3", pill:"p3", route:"front_desk"}
+  ];
+  var triageState = null;
+
+  document.querySelectorAll(".preset").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".preset").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      $("inbox-text").value = PRESETS[btn.getAttribute("data-preset")];
+      runTriage();
+    });
+  });
+
+  function runTriage(){
+    var text = $("inbox-text").value.trim();
+    var block = $("triage-block"), result = $("triage-result");
+    $("triage-status").textContent = "";
+    triageState = null;
+    $("triage-approve").disabled = true;
+    if (!text){
+      block.textContent = "Enter a synthetic message first.";
+      block.className = "alert block show";
+      result.className = "result";
+      return;
+    }
+    var hit = piiHit(text);
+    if (hit){
+      block.textContent = "Blocked: this looks like it contains a " + hit +
+        ". This demo is synthetic-only — remove real identifiers and try again. Nothing was sent or stored.";
+      block.className = "alert block show";
+      result.className = "result";
+      audit("system", "triage BLOCKED (PII pattern: " + hit + ")");
+      return;
+    }
+    block.className = "alert block";
+    var matched = null, signal = null;
+    for (var i = 0; i < RULES.length; i++){
+      var m = text.match(RULES[i].re);
+      if (m){ matched = RULES[i]; signal = m[0]; break; }
+    }
+    if (!matched){
+      matched = {category:"general", label:"General", priority:"P3", pill:"p3", route:"front_desk"};
+    }
+    triageState = {category:matched.category, priority:matched.priority, route:matched.route};
+    var meta = $("triage-meta");
+    meta.innerHTML = "";
+    [matched.priority + " · " + matched.label, matched.category].forEach(function(t, idx){
+      var s = document.createElement("span");
+      s.className = "pill " + (idx === 0 ? matched.pill : "p3");
+      s.textContent = t;
+      meta.appendChild(s);
+    });
+    $("triage-route").textContent = matched.priority === "P0"
+      ? "Route: nurse queue — urgent escalation. A human reviews before any reply is sent."
+      : "Route: front desk queue, in priority order.";
+    $("triage-signals").textContent = signal
+      ? "Matched signal: \u201C" + signal + "\u201D (rule-based mock — same rules as the Python core)."
+      : "No urgent/billing/scheduling signal matched — classified general, flagged for human review rather than guessed.";
+    $("triage-draft").value = "[DRAFT reply — human review] Thanks for contacting the clinic about: " +
+      text.slice(0, 120) + (matched.priority === "P0"
+        ? " A nurse will review this urgently. If symptoms worsen, seek emergency care."
+        : " We will follow up shortly.");
+    result.className = "result show" + (matched.priority === "P0" ? " urgent" : "");
+    updateTriageApprove();
+  }
+  function updateTriageApprove(){
+    $("triage-approve").disabled = !(triageState && $("triage-reviewer").value.trim());
+  }
+  $("triage-run").addEventListener("click", runTriage);
+  $("triage-reviewer").addEventListener("input", updateTriageApprove);
+  $("inbox-text").addEventListener("input", function(){
+    document.querySelectorAll(".preset").forEach(function(b){
+      b.setAttribute("aria-pressed", "false");
+    });
+  });
+  $("triage-approve").addEventListener("click", function(){
+    if (!triageState) return;
+    var reviewer = $("triage-reviewer").value.trim();
+    audit(reviewer, "approved triage draft (" + triageState.category + ", " +
+      triageState.priority + " → " + triageState.route + ")");
+    $("triage-status").textContent = "✓ Approved by " + reviewer +
+      " and written to the audit log. (Demo: nothing was sent.)";
+    $("triage-result").className = "result show ok";
+    $("triage-approve").disabled = true;
+  });
+
+  /* ---------- Module 2: prior-auth checklist ---------- */
+  var DOCS = ["clinical_notes", "order", "eligibility_check", "payer_policy_excerpt"];
+  var DOC_LABELS = {
+    clinical_notes:"clinical notes", order:"provider order",
+    eligibility_check:"eligibility check", payer_policy_excerpt:"payer policy excerpt"
+  };
+  var packetApproved = false;
+
+  function packetState(){
+    var attached = DOCS.filter(function(d){ return $("doc-" + d).checked; });
+    var missing = DOCS.filter(function(d){ return !$("doc-" + d).checked; });
+    return {attached:attached, missing:missing,
+            score:Math.round(100 * attached.length / DOCS.length),
+            complete:missing.length === 0};
+  }
+  function renderPacket(){
+    var s = packetState();
+    $("packet-score").textContent = s.score + "%";
+    $("packet-meter").style.width = s.score + "%";
+    var msg = $("packet-missing");
+    if (s.complete){
+      msg.className = "complete-msg";
+      msg.textContent = "✓ Packet complete — ready for human approval.";
+    } else {
+      msg.className = "missing";
+      msg.textContent = "Missing (flagged, never invented): " +
+        s.missing.map(function(d){ return DOC_LABELS[d]; }).join(", ") +
+        ". Export stays blocked.";
+    }
+    if (!packetApproved){
+      $("packet-approve").disabled = !(s.complete && $("packet-reviewer").value.trim());
+      $("packet-export").disabled = true;
+    }
+  }
+  DOCS.forEach(function(d){
+    $("doc-" + d).addEventListener("change", function(){
+      if (packetApproved){
+        packetApproved = false;
+        $("packet-status").textContent =
+          "Checklist changed after approval — approval reset. Re-approve to export.";
+        audit("system", "packet approval RESET (checklist changed)");
+      }
+      renderPacket();
+    });
+  });
+  $("packet-reviewer").addEventListener("input", renderPacket);
+  $("packet-approve").addEventListener("click", function(){
+    var s = packetState();
+    var reviewer = $("packet-reviewer").value.trim();
+    if (!s.complete || !reviewer) return;
+    packetApproved = true;
+    audit(reviewer, "approved prior-auth packet (SYN-1001, MRI lumbar spine, 100% complete)");
+    $("packet-status").textContent = "✓ Approved by " + reviewer +
+      ". Export is now unlocked — the human reviewer owns submission.";
+    $("packet-approve").disabled = true;
+    $("packet-export").disabled = false;
+  });
+  $("packet-export").addEventListener("click", function(){
+    if (!packetApproved) return;
+    var reviewer = $("packet-reviewer").value.trim();
+    var body = [
+      "CLINIC OPS COPILOT — SYNTHETIC PACKET EXPORT (DEMO, NO PHI)",
+      "==============================================================",
+      "Payer: Example Health Plan (source L2)",
+      "Service: MRI lumbar spine (source L3)",
+      "CPT / ICD-10: 72148 / M54.5 (source L4-L5)",
+      "Denial reason: Missing clinical notes (source L6)",
+      "Appeal deadline: 2027-01-15 (source L7)",
+      "Member ID: SYN-1001 (synthetic, source L8)",
+      "Attached: " + packetState().attached.map(function(d){ return DOC_LABELS[d]; }).join(", "),
+      "Approved by: " + reviewer + " at " + new Date().toISOString(),
+      "",
+      $("packet-draft").value,
+      "",
+      "Audit entries: " + auditEntries.length + " (mock, browser-only)",
+      "No auto-submit: a human submits this packet through the clinic's own process."
+    ].join("\n");
+    var blob = new Blob([body], {type:"text/plain"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "synthetic-packet-SYN-1001.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    audit(reviewer, "exported synthetic packet SYN-1001 (.txt)");
+    $("packet-status").textContent = "✓ Synthetic packet exported and logged. Nothing was submitted anywhere.";
+  });
+
+  /* ---------- Reset ---------- */
+  $("demo-reset").addEventListener("click", function(){
+    auditEntries = []; lastHash = "GENESIS"; renderAudit();
+    triageState = null; packetApproved = false;
+    $("inbox-text").value = PRESETS.urgent;
+    $("triage-result").className = "result";
+    $("triage-block").className = "alert block";
+    $("triage-reviewer").value = ""; $("packet-reviewer").value = "";
+    $("packet-status").textContent = ""; $("triage-status").textContent = "";
+    DOCS.forEach(function(d){ $("doc-" + d).checked = false; });
+    document.querySelectorAll(".preset").forEach(function(b){
+      b.setAttribute("aria-pressed", "false");
+    });
+    renderPacket();
+  });
+
+  renderPacket();
+  renderAudit();
+})();
+</script>
 </body>
 </html>

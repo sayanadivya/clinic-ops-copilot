@@ -16,6 +16,10 @@ only. Agent operating rules: `AGENTS.md`. Contribution rules:
   (source line); missing = flagged, never invented.
 - Human gates: no auto-merge, deploy, spend, message, or publish without
   Divya's approval. Free tiers first; keys via env/vault only.
+- **No real PHI on free tiers.** Free hosting/AI/email/monitoring is for the
+  synthetic demo only; a real clinic pilot clears the HIPAA/BAA gate in
+  `docs/free-stack-and-deployment-plan.md` §3 first. Analytics/monitoring/
+  email never receive case text.
 
 ## Core skills / workflows
 | Skill | What it does | Where |
@@ -29,6 +33,8 @@ only. Agent operating rules: `AGENTS.md`. Contribution rules:
 | Validation | PII/injection scanning on all input | `src/pacopilot/validation.py` |
 | Golden evals | 8 prior-auth + 4 triage synthetic items; smoke scoring | `evals/golden/`, `src/pacopilot/evals.py`, `scripts/run_evals.py` |
 | Demo | Full loop; export blocked pre-approval, packet after | `scripts/demo.py`, `examples/` |
+| Landing + interactive demo | Product page; browser-side synthetic triage + prior-auth checklist, approval/audit mock, PII block; standalone, no external assets | `docs/overview.html` |
+| Free-stack deployment | $0 synthetic-demo hosting plan (Cloudflare-first), verified free tiers, no-PHI/HIPAA-BAA gate, guardrails, Monday publish steps | `docs/free-stack-and-deployment-plan.md` |
 | Tests | Gate, audit, checklist, triage routing | `tests/test_core.py`, `tests/test_triage.py` |
 
 ## Agent workflow (FDE build loop)
@@ -57,8 +63,10 @@ Python standard library only. No installs, no key, $0.
   (snapshot pushes). Nothing deployed/published.
 - Research/work summary, Monday 2026-12-28 laptop setup checklist, and
   open decisions: [docs/research-update-2026-12-24.md](docs/research-update-2026-12-24.md);
-  visual overview: [docs/overview.html](docs/overview.html).
-- Next: Divya decisions week of 2026-12-28 (stack/provider, hours across
-  QA + Clinic + Tiroo, discovery interviews), then MVP build per doc 04.
+  product landing + interactive synthetic demo: [docs/overview.html](docs/overview.html);
+  $0 deployment plan: [docs/free-stack-and-deployment-plan.md](docs/free-stack-and-deployment-plan.md).
+- Next: Divya decisions week of 2026-12-28 (stack/provider, publish synthetic
+  demo on Cloudflare Pages or not, hours across QA + Clinic + Tiroo,
+  discovery interviews), then MVP build per doc 04.
 - Success = auditable packet/triage loop a clinic reviewer trusts; metrics
   in `docs/02-user-problems-and-solutions.md`.
