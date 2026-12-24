@@ -19,3 +19,15 @@ python3 -m unittest discover -s tests
 - Synthetic cases only; PII-pattern input is flagged and blocked from export.
 - No medical-necessity advice; draft is administrative, human reviewer owns submission.
 - Every extracted field carries a citation (source line); missing = flagged, never invented.
+
+## Documents (in this repo only)
+1. [01 — Business case](docs/01-business-case.md)
+2. [02 — User problems and solutions](docs/02-user-problems-and-solutions.md)
+3. [03 — User personas and interview guide](docs/03-user-personas-and-interview-guide.md)
+4. [04 — Product requirements](docs/04-product-requirements.md)
+5. [05 — Architecture](docs/05-architecture.md)
+6. [06 — Production readiness](docs/06-production-readiness.md)
+7. [07 — Security and compliance](docs/07-security-and-compliance.md)
+8. [08 — Evaluation plan](docs/08-evaluation-plan.md)
+9. [09 — Demo script](docs/09-demo-script.md)
+10. [10 — Decisions](docs/10-decisions.md)
