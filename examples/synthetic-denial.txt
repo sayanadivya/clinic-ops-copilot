@@ -1,0 +1,8 @@
+SYNTHETIC CASE
+Payer: Example Health Plan
+Service: MRI lumbar spine
+CPT: 72148
+ICD-10: M54.5
+Denial reason: Missing clinical notes
+Appeal deadline: 2027-01-15
+Member ID: SYN-1001

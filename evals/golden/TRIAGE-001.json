@@ -1,0 +1,5 @@
+{
+  "id": "TRIAGE-001",
+  "text": "SYNTHETIC urgent fever 104",
+  "expected_category": "urgent_clinical"
+}

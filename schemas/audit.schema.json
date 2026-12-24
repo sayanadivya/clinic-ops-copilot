@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "audit",
+  "type": "object",
+  "properties": {
+    "event": {},
+    "ts": {},
+    "sha256": {}
+  },
+  "additionalProperties": true
+}

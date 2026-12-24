@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "checklist",
+  "type": "object",
+  "properties": {
+    "missing_fields": {},
+    "missing_docs": {},
+    "complete": {},
+    "score": {}
+  },
+  "additionalProperties": true
+}

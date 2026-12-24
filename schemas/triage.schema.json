@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "triage",
+  "type": "object",
+  "properties": {
+    "category": {},
+    "priority": {},
+    "draft_reply": {},
+    "route_to": {}
+  }
+}

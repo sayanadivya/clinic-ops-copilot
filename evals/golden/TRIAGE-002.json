@@ -1,0 +1,5 @@
+{
+  "id": "TRIAGE-002",
+  "text": "SYNTHETIC prior auth denial help",
+  "expected_category": "billing_priorauth"
+}

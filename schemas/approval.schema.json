@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "approval",
+  "type": "object",
+  "properties": {
+    "reviewer": {},
+    "approved_at": {}
+  },
+  "additionalProperties": true
+}

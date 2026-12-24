@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "extraction",
+  "type": "object",
+  "properties": {
+    "payer": {},
+    "service": {},
+    "cpt": {},
+    "icd10": {},
+    "denial_reason": {},
+    "deadline": {},
+    "member_id": {}
+  },
+  "additionalProperties": true
+}

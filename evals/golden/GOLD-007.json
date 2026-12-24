@@ -1,0 +1,16 @@
+{
+  "id": "GOLD-007",
+  "text": "SYNTHETIC CASE\nPayer: Example Health Plan\nService: MRI lumbar spine\nCPT: 72148\nICD-10: M54.5\nDenial reason: Missing clinical notes\nAppeal deadline: 2027-01-15\nMember ID: SYN-1007\n",
+  "attached": [
+    "clinical_notes",
+    "order",
+    "eligibility_check",
+    "payer_policy_excerpt"
+  ],
+  "expected": {
+    "payer": "Example Health Plan",
+    "cpt": "72148",
+    "icd10": "M54.5"
+  },
+  "expected_complete": true
+}

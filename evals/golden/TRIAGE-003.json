@@ -1,0 +1,5 @@
+{
+  "id": "TRIAGE-003",
+  "text": "SYNTHETIC cancel appointment",
+  "expected_category": "scheduling"
+}
