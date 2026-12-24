@@ -55,6 +55,9 @@ Python standard library only. No installs, no key, $0.
 - Starter built 2026-12-24: both modules, shared approval gate + audit log,
   14 tests passing. Private repo: sayanadivya/clinic-ops-copilot
   (snapshot pushes). Nothing deployed/published.
+- Research/work summary, Monday 2026-12-28 laptop setup checklist, and
+  open decisions: [docs/research-update-2026-12-24.md](docs/research-update-2026-12-24.md);
+  visual overview: [docs/overview.html](docs/overview.html).
 - Next: Divya decisions week of 2026-12-28 (stack/provider, hours across
   QA + Clinic + Tiroo, discovery interviews), then MVP build per doc 04.
 - Success = auditable packet/triage loop a clinic reviewer trusts; metrics

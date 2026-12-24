@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Ops Copilot — Overview</title>
+<meta name="description" content="A human-gated copilot for small clinics: inbox triage plus prior-auth / denial packets. Synthetic data only, no PHI, no auto-submit.">
+<style>
+  :root{
+    --ink:#16303a; --muted:#55707c; --teal:#0e7c86; --teal-dark:#0a5c64;
+    --teal-soft:#e6f4f5; --blue:#2b6cb0; --blue-soft:#eaf2fa;
+    --amber:#9a6a12; --amber-soft:#fdf3dd; --rose:#a63d50; --rose-soft:#fbeef0;
+    --line:#d8e6ea; --card:#ffffff; --bg:#f4f9fa; --radius:16px;
+    --shadow:0 10px 30px rgba(14,80,92,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--teal-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+
+  header.hero{background:linear-gradient(135deg,#0a5c64 0%,#0e7c86 55%,#2b6cb0 130%);
+    color:#fff;padding:56px 0 48px;margin-bottom:36px}
+  .hero .wrap{padding-bottom:0}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;opacity:.85;margin:0 0 10px}
+  h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:0 0 14px;font-weight:800}
+  .lede{font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:44em;margin:0 0 24px;opacity:.96}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .badges li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
+    padding:5px 13px;border-radius:999px;font-size:.86rem;font-weight:600}
+  .hero nav{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .hero nav a{background:#fff;color:var(--teal-dark);font-weight:700;padding:9px 18px;border-radius:999px;font-size:.94rem}
+  .hero nav a.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+  .hero nav a:hover{text-decoration:none;opacity:.92}
+
+  h2{font-size:1.55rem;margin:44px 0 6px;font-weight:800}
+  h2 .kicker{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:4px}
+  .sub{color:var(--muted);margin:0 0 20px;max-width:52em}
+  h3{margin:0 0 8px;font-size:1.12rem}
+
+  .grid{display:grid;gap:18px}
+  .grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .grid.three{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow)}
+  .card .tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;margin-bottom:12px}
+  .tag.teal{background:var(--teal-soft);color:var(--teal-dark)}
+  .tag.blue{background:var(--blue-soft);color:var(--blue)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose)}
+  .card p{margin:0 0 12px;color:#33525e}
+  .card ul{margin:0;padding-left:1.15em;color:#33525e}
+  .card li{margin:5px 0}
+  .card li::marker{color:var(--teal)}
+
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:18px 0 4px}
+  .flow .step{flex:1 1 120px;background:var(--teal-soft);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;text-align:center;font-weight:650;font-size:.93rem}
+  .flow .step small{display:block;font-weight:500;color:var(--muted);font-size:.82rem;margin-top:2px}
+  .flow .step.gate{background:var(--amber-soft);border-color:#ecd9a8}
+  .flow .arrow{align-self:center;color:var(--teal);font-weight:800}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);font-size:.97rem}
+  th,td{text-align:left;padding:13px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:var(--teal-soft);color:var(--teal-dark);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:650;white-space:nowrap}
+  .table-scroll{overflow-x:auto;border-radius:var(--radius)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.9rem;color:var(--teal-dark);line-height:1.1}
+  .stat span{color:var(--muted);font-size:.9rem}
+
+  .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .doc{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);color:var(--ink)}
+  .doc:hover{text-decoration:none;border-color:var(--teal)}
+  .doc .num{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--teal-soft);
+    color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center}
+  .doc b{display:block}
+  .doc span{color:var(--muted);font-size:.92rem}
+
+  ol.check,ul.plain{margin:0;padding-left:1.3em;color:#33525e}
+  ol.check li,ul.plain li{margin:7px 0}
+  code{background:var(--teal-soft);padding:1px 7px;border-radius:6px;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;color:var(--teal-dark)}
+  .note{background:var(--amber-soft);border:1px solid #ecd9a8;border-radius:12px;padding:14px 18px;color:#5c4a14}
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+  @media print{header.hero{background:#fff;color:var(--ink)} .hero nav{display:none}
+    .card,.doc,table,.stat{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio-first FDE product · Working name</p>
+    <h1>Clinic Ops Copilot</h1>
+    <p class="lede">A human-gated copilot for small clinics that triages the clinic inbox
+      and builds prior-auth / denial packets — so staff spend time on patients, not paperwork.</p>
+    <ul class="badges">
+      <li>Synthetic data only</li>
+      <li>No PHI, ever</li>
+      <li>No employer IP</li>
+      <li>No auto-submit</li>
+      <li>Human approval gate</li>
+      <li>Audit log</li>
+    </ul>
+    <nav>
+      <a href="../README.md">README</a>
+      <a href="research-update-2026-12-24.md">Research update · 2026-12-24</a>
+      <a class="ghost" href="#documents">Documents 01–10</a>
+      <a class="ghost" href="#monday">Monday setup</a>
+      <a class="ghost" href="#decisions">Open decisions</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2><span class="kicker">The product</span>Two modules, one shared safety system</h2>
+  <p class="sub">Chosen by Divya on 2026-12-24: combine both finalists into one product for
+    small clinics (roughly 5–50 providers), as personal @sayanadivya project #2.
+    Private repo: <code>sayanadivya/clinic-ops-copilot</code>.</p>
+
+  <div class="grid two">
+    <section class="card">
+      <span class="tag teal">Module 1</span>
+      <h3>Clinic inbox triage</h3>
+      <p>Patient messages, refills, billing questions, scheduling, and urgent symptoms
+        stop waiting in one arrival-order line.</p>
+      <ul>
+        <li>Classify: <strong>urgent / billing / scheduling / general</strong></li>
+        <li>Prioritize and route — urgent escalates to the nurse queue</li>
+        <li>Draft reply ready for a human to approve or edit</li>
+        <li>Ambiguous cases are flagged, never guessed</li>
+      </ul>
+    </section>
+    <section class="card">
+      <span class="tag blue">Module 2</span>
+      <h3>Prior-auth / denial packet</h3>
+      <p>Packet assembly becomes checking instead of hunting: every field is traceable
+        to its source, and gaps surface before submission — not after denial.</p>
+      <ul>
+        <li>Cited extraction from synthetic denial / prior-auth text</li>
+        <li>Completeness checklist flags missing documents</li>
+        <li>Draft packet / appeal letter for human approve/edit</li>
+        <li>Export packet + audit log only after approval</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="flow" aria-label="Workflow">
+    <div class="step">Synthetic text in<small>message or denial</small></div><span class="arrow">→</span>
+    <div class="step">Validation flags<small>PII / injection</small></div><span class="arrow">→</span>
+    <div class="step">Triage or cited extraction<small>source line per field</small></div><span class="arrow">→</span>
+    <div class="step">Checklist + draft<small>missing = flagged</small></div><span class="arrow">→</span>
+    <div class="step gate">Human approval gate<small>named reviewer + timestamp</small></div><span class="arrow">→</span>
+    <div class="step">Export + audit log<small>SHA-256 chained</small></div>
+  </div>
+
+  <h2><span class="kicker">Why it matters</span>Problems → solutions</h2>
+  <p class="sub">Evidence and full problem statements:
+    <a href="02-user-problems-and-solutions.md">02 — User problems and solutions</a>;
+    business case: <a href="01-business-case.md">01 — Business case</a>.
+    Vendor surveys are labelled as such in the docs; estimates are never quoted as measured ROI.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Step</th><th>Before</th><th>After (copilot)</th></tr></thead>
+    <tbody>
+      <tr><td>Inbox order</td><td>Arrival order; urgent waits behind routine</td><td>Priority order, urgent escalated to nurse queue</td></tr>
+      <tr><td>Reply writing</td><td>From scratch, every time</td><td>Draft → human approve/edit</td></tr>
+      <tr><td>Packet assembly</td><td>Hunt documents + retype fields</td><td>Extract with citations → verify</td></tr>
+      <tr><td>Missing documents</td><td>Found after denial; clock restarts</td><td>Flagged by checklist before submit</td></tr>
+      <tr><td>Denial appeal</td><td>Letter written from scratch</td><td>Draft from denial + evidence</td></tr>
+      <tr><td>Accountability</td><td>Memory / spreadsheet</td><td>Audit log with named approver</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2><span class="kicker">Trust by design</span>Approval &amp; audit</h2>
+  <p class="sub">The differentiator is human-gated trust, not raw AI. Detail:
+    <a href="06-production-readiness.md">06 — Production readiness</a> ·
+    <a href="07-security-and-compliance.md">07 — Security and compliance</a> ·
+    <a href="08-evaluation-plan.md">08 — Evaluation plan</a>.</p>
+  <div class="grid three">
+    <section class="card">
+      <span class="tag amber">Human gate</span>
+      <h3>Nothing sends itself</h3>
+      <p>Export/send is blocked without a named reviewer, a timestamp, and a complete
+        packet. Drafts are administrative; the human reviewer owns submission.
+        No medical-necessity advice, no auto-submit — ever.</p>
+    </section>
+    <section class="card">
+      <span class="tag teal">Citations</span>
+      <h3>Every field, sourced</h3>
+      <p>Each extracted field cites its source line. Missing information is flagged,
+        never invented, so the reviewer verifies instead of retyping.</p>
+    </section>
+    <section class="card">
+      <span class="tag blue">Audit log</span>
+      <h3>Every action, recorded</h3>
+      <p>A SHA-256 hash-chained log records inputs, drafts, edits, and approvals.
+        PII-pattern or prompt-injection input is flagged and blocks export.</p>
+    </section>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>14</b><span>tests passing (stdlib only, $0)</span></div>
+    <div class="stat"><b>12</b><span>synthetic golden eval items<br>(8 prior-auth + 4 triage)</span></div>
+    <div class="stat"><b>2</b><span>modules, one safety system</span></div>
+    <div class="stat"><b>0</b><span>PHI · auto-submits · deploys</span></div>
+  </div>
+  <p class="sub" style="margin-top:16px">Run it:
+    <code>python3 -m unittest discover -s tests</code> ·
+    <code>python3 scripts/demo.py</code> ·
+    <code>python3 scripts/run_evals.py</code>
+    (eval output is a smoke score, not a quality claim).</p>
+
+  <h2 id="documents"><span class="kicker">In this repo only</span>Documents 01–10</h2>
+  <p class="sub">Start with the <a href="../README.md">README</a> and
+    <a href="../SKILLS.md">SKILLS.md</a> (skills, workflows, hard rules), then:</p>
+  <div class="docs">
+    <a class="doc" href="01-business-case.md"><span class="num">01</span><span><b>Business case</b><span>Market, model options, MVP scope, pitches, sourced evidence</span></span></a>
+    <a class="doc" href="02-user-problems-and-solutions.md"><span class="num">02</span><span><b>User problems &amp; solutions</b><span>Inbox chaos + prior-auth pain, before/after, value metrics</span></span></a>
+    <a class="doc" href="03-user-personas-and-interview-guide.md"><span class="num">03</span><span><b>Personas &amp; interview guide</b><span>Who hurts, and the FDE discovery script</span></span></a>
+    <a class="doc" href="04-product-requirements.md"><span class="num">04</span><span><b>Product requirements</b><span>MVP scope for both modules + shared safety system</span></span></a>
+    <a class="doc" href="05-architecture.md"><span class="num">05</span><span><b>Architecture</b><span>Stdlib starter flow; FastAPI/React + LLM later</span></span></a>
+    <a class="doc" href="06-production-readiness.md"><span class="num">06</span><span><b>Production readiness</b><span>Auth, eval gate, shadow rollout, HIPAA prerequisites</span></span></a>
+    <a class="doc" href="07-security-and-compliance.md"><span class="num">07</span><span><b>Security &amp; compliance</b><span>PHI, clinical safety, hallucination, employer-IP boundaries</span></span></a>
+    <a class="doc" href="08-evaluation-plan.md"><span class="num">08</span><span><b>Evaluation plan</b><span>Urgent recall first; citation accuracy; CI regression gate</span></span></a>
+    <a class="doc" href="09-demo-script.md"><span class="num">09</span><span><b>Demo script</b><span>Synthetic walkthrough, export-blocked moment included</span></span></a>
+    <a class="doc" href="10-decisions.md"><span class="num">10</span><span><b>Decisions</b><span>Dated record of Divya's choices</span></span></a>
+    <a class="doc" href="research-update-2026-12-24.md"><span class="num">✦</span><span><b>Research update — 2026-12-24</b><span>10 ideas scored, combine-both decision, starter, next steps</span></span></a>
+  </div>
+
+  <h2 id="monday"><span class="kicker">Monday, 2026-12-28</span>Laptop setup</h2>
+  <p class="sub">Divya's Surface Pro 7 (model 1866, 128 GB), reset fresh.
+    Full checklist: <a href="research-update-2026-12-24.md">research update</a>.</p>
+  <div class="grid two">
+    <section class="card">
+      <span class="tag teal">Install only these first</span>
+      <ol class="check">
+        <li>Finish reset, sign in, Wi-Fi, Windows Update until clean</li>
+        <li><strong>Chrome</strong> — sign in as @sayanadivya on GitHub</li>
+        <li><strong>VS Code</strong> — no extension pack yet</li>
+        <li><strong>Git</strong> — set name/email identity</li>
+        <li>Clone: <code>git clone https://github.com/sayanadivya/clinic-ops-copilot.git</code></li>
+      </ol>
+    </section>
+    <section class="card">
+      <span class="tag blue">Then verify</span>
+      <ol class="check">
+        <li>Confirm the clone is current (this research update present) —
+          snapshot pushes mean a clone can lag local commits</li>
+        <li>Check Python (<code>py --version</code>); if missing, one extra
+          install beyond the initial three — Divya's OK first</li>
+        <li><code>py -m unittest discover -s tests</code> → 14 tests OK</li>
+        <li><code>py scripts/demo.py</code> → export blocked, then approved</li>
+        <li><code>py scripts/run_evals.py</code> → eval smoke score</li>
+        <li>Record decisions in <a href="10-decisions.md">10 — Decisions</a>;
+          commit locally, push only with approval</li>
+      </ol>
+    </section>
+  </div>
+
+  <h2 id="decisions"><span class="kicker">Divya decides, week of 2026-12-28</span>Open decisions</h2>
+  <div class="grid two">
+    <section class="card">
+      <ul class="plain">
+        <li><strong>MVP order</strong> — inbox triage first, or prior-auth packet first?</li>
+        <li><strong>Stack / language</strong> — stay Python? Which LLM provider/harness, free tiers first?</li>
+        <li><strong>Demo data</strong> — headline synthetic cases; golden-set expansion (12 → 40–60)?</li>
+      </ul>
+    </section>
+    <section class="card">
+      <ul class="plain">
+        <li><strong>Interview targets</strong> — who is reachable, how many, by when?</li>
+        <li><strong>Compliance boundaries</strong> — confirm synthetic-only / no-PHI / no-auto-submit lines; employer side-project policy</li>
+        <li><strong>Hours split</strong> — weekly capacity across QA project + Clinic Ops + Tiroo</li>
+      </ul>
+    </section>
+  </div>
+  <p class="note" style="margin-top:18px"><strong>North star:</strong> staff hours per resolved
+    inbox item / per submitted packet, with zero safety regressions. Urgent-escalation recall
+    is the top safety metric — a missed urgent message is the worst failure.</p>
+
+  <footer>
+    Clinic Ops Copilot (working name) · Owner: Divya Sayana · Updated 2026-12-24 ·
+    Synthetic data only — no PHI, no employer IP, no auto-submit, ever. ·
+    <a href="../README.md">README</a> · <a href="../SKILLS.md">SKILLS.md</a> ·
+    <a href="research-update-2026-12-24.md">Research update</a>
+  </footer>
+
+</main>
+</body>
+</html>

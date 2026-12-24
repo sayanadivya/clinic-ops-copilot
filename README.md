@@ -5,7 +5,11 @@ no employer IP, no auto-submit, ever.** Chosen by Divya 2026-12-24 as personal
 @sayanadivya project #2 (product end-to-end, FDE approach); project #1 is the
 QA-specific ai-qa-assistant. Private repo: `sayanadivya/clinic-ops-copilot`.
 
-**Start here:** [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
+**Start here:** [docs/overview.html](docs/overview.html) (visual overview,
+standalone, no external assets) ·
+[docs/research-update-2026-12-24.md](docs/research-update-2026-12-24.md)
+(2026-12-24 research/work summary, Monday 2026-12-28 laptop setup, open
+decisions) · [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
 [AGENTS.md](AGENTS.md) (agent operating rules) ·
 [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
 
@@ -51,6 +55,9 @@ python3 scripts/run_evals.py            # golden-set smoke score (not a quality 
 8. [08 — Evaluation plan](docs/08-evaluation-plan.md)
 9. [09 — Demo script](docs/09-demo-script.md)
 10. [10 — Decisions](docs/10-decisions.md)
+
+Plus: [Research update — 2026-12-24](docs/research-update-2026-12-24.md) ·
+[Overview (HTML)](docs/overview.html)
 
 ## Safety / approval (hard rules)
 - Synthetic cases only; PII-pattern input is flagged and blocked from export.
