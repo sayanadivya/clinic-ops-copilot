@@ -11,6 +11,10 @@ mock; standalone inline CSS/JS, no external assets, open it in any browser) ·
 [docs/free-stack-and-deployment-plan.md](docs/free-stack-and-deployment-plan.md)
 (real product at $0: verified free tiers, Cloudflare-first plan, **no real PHI
 on free tiers** — HIPAA/BAA gate before any clinic) ·
+[docs/technical-architecture.md](docs/technical-architecture.md)
+(deep architecture: diagrams, proposed Stage B D1 schema + REST contracts,
+ADR per tool/service, zero-loose-ends security checklist; recommendations
+labelled, signup/spend/publish pending Divya) ·
 [docs/research-update-2026-12-24.md](docs/research-update-2026-12-24.md)
 (2026-12-24 research/work summary, Monday 2026-12-28 laptop setup, open
 decisions) · [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
@@ -60,7 +64,8 @@ python3 scripts/run_evals.py            # golden-set smoke score (not a quality 
 9. [09 — Demo script](docs/09-demo-script.md)
 10. [10 — Decisions](docs/10-decisions.md)
 
-Plus: [Free stack & deployment plan](docs/free-stack-and-deployment-plan.md) ·
+Plus: [Technical architecture](docs/technical-architecture.md) ·
+[Free stack & deployment plan](docs/free-stack-and-deployment-plan.md) ·
 [Research update — 2026-12-24](docs/research-update-2026-12-24.md) ·
 [Overview / landing + demo (HTML)](docs/overview.html)
 
@@ -97,6 +102,7 @@ Private/proprietary until Divya decides (see `LICENSE`).
 
 ## Security
 - [SECURITY.md](SECURITY.md) — rules: no secrets/PHI in repo or logs, human approval gate, synthetic-only on free tiers.
+- [Technical architecture §11](docs/technical-architecture.md) — zero-loose-ends security checklist: closed-now items with evidence, gated items with exact trigger + owner + verification.
 - [Security audit 2026-12-24](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
 
 ## Saved concepts applied

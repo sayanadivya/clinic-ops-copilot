@@ -16,3 +16,11 @@ family photos in code, docs, logs, prompts, or commits — env/vault only
 ## Reporting
 Tell Divya directly. Do not open a public issue with sensitive detail.
 Audit: `docs/security-audit-2026-12-24.md`.
+
+## Zero-loose-ends checklist
+
+Every security item for this project is tracked in
+`docs/technical-architecture.md` §11 as either **closed now** (with
+verification evidence) or **gated** (exact trigger + owner +
+verification method). No item is left as a vague loose end; a change that
+adds a security surface adds its checklist row in the same change.

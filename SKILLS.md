@@ -35,6 +35,7 @@ only. Agent operating rules: `AGENTS.md`. Contribution rules:
 | Demo | Full loop; export blocked pre-approval, packet after | `scripts/demo.py`, `examples/` |
 | Landing + interactive demo | Product page; browser-side synthetic triage + prior-auth checklist, approval/audit mock, PII block; standalone, no external assets | `docs/overview.html` |
 | Free-stack deployment | $0 synthetic-demo hosting plan (Cloudflare-first), verified free tiers, no-PHI/HIPAA-BAA gate, guardrails, Monday publish steps | `docs/free-stack-and-deployment-plan.md` |
+| Technical architecture | Deep design: diagrams, proposed Stage B D1 schema + REST contracts, ADR per tool/service, dev standards, no-PHI observability, zero-loose-ends security checklist (§11); FACT/RECOMMENDATION/DECISION PENDING DIVYA | `docs/technical-architecture.md` |
 | Tests | Gate, audit, checklist, triage routing | `tests/test_core.py`, `tests/test_triage.py` |
 
 ## Agent workflow (FDE build loop)
@@ -73,6 +74,7 @@ Python standard library only. No installs, no key, $0.
 
 ## Security
 - [SECURITY.md](SECURITY.md) — rules: no secrets/PHI in repo or logs, human approval gate, synthetic-only on free tiers.
+- Zero loose ends: every security item is closed-now-with-evidence or gated with exact trigger + owner + verification in `docs/technical-architecture.md` §11; new surface = new checklist row in the same change, or it does not merge.
 - [Security audit 2026-12-24](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
 
 ## Saved concepts rule
