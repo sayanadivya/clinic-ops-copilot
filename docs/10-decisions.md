@@ -5,3 +5,6 @@
 2026-12-24 Divya chose prior-auth copilot. Language/stack ADR pending Monday. Private repo first.
 2026-12-24 Divya combined clinic inbox triage + prior-auth packet into one Clinic Ops Copilot.
 - 2026-12-24 Documents live in this repo only, numbered 01–10 (business case → decisions); README links to each.
+
+## Saved-concepts pass (2026-12-24)
+- See `saved-concepts-applied-2026-12-24.md` in this folder. Pending Divya: harness/provider, demo openness, build-in-public cadence. No installs/signups from saved reels without license/terms check + approval.

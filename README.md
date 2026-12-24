@@ -94,3 +94,10 @@ git history is the full record.
 
 ## License
 Private/proprietary until Divya decides (see `LICENSE`).
+
+## Security
+- [SECURITY.md](SECURITY.md) — rules: no secrets/PHI in repo or logs, human approval gate, synthetic-only on free tiers.
+- [Security audit 2026-12-24](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
+
+## Saved concepts applied
+- [Saved reels/videos concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved AI reel/video concept reviewed, original adaptations only, rejected items listed.

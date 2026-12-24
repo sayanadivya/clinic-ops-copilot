@@ -70,3 +70,10 @@ Python standard library only. No installs, no key, $0.
   discovery interviews), then MVP build per doc 04.
 - Success = auditable packet/triage loop a clinic reviewer trusts; metrics
   in `docs/02-user-problems-and-solutions.md`.
+
+## Security
+- [SECURITY.md](SECURITY.md) — rules: no secrets/PHI in repo or logs, human approval gate, synthetic-only on free tiers.
+- [Security audit 2026-12-24](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
+
+## Saved concepts rule
+- Before adding a feature/format from a saved reel/video, check `docs/saved-concepts-applied-2026-12-24.md`: adapt the pattern originally, never copy text/art/code/UI, keep approval gate + synthetic/public-data rules.
