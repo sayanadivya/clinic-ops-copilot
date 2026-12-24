@@ -106,4 +106,6 @@ Private/proprietary until Divya decides (see `LICENSE`).
 - [Security audit 2026-12-24](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
 
 ## Saved concepts applied
-- [Saved reels/videos concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved AI reel/video concept reviewed, original adaptations only, rejected items listed.
+- [Saved reels/videos concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved reel/video concept reviewed, original adaptations only, rejected items listed.
+
+Human language: [docs/human-language-policy.md](docs/human-language-policy.md) — mandatory labels only, plain wording elsewhere.

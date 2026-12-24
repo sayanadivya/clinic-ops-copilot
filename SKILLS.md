@@ -16,7 +16,7 @@ only. Agent operating rules: `AGENTS.md`. Contribution rules:
   (source line); missing = flagged, never invented.
 - Human gates: no auto-merge, deploy, spend, message, or publish without
   Divya's approval. Free tiers first; keys via env/vault only.
-- **No real PHI on free tiers.** Free hosting/AI/email/monitoring is for the
+- **No real PHI on free tiers.** Free hosting/model/email/monitoring is for the
   synthetic demo only; a real clinic pilot clears the HIPAA/BAA gate in
   `docs/free-stack-and-deployment-plan.md` §3 first. Analytics/monitoring/
   email never receive case text.
@@ -79,3 +79,5 @@ Python standard library only. No installs, no key, $0.
 
 ## Saved concepts rule
 - Before adding a feature/format from a saved reel/video, check `docs/saved-concepts-applied-2026-12-24.md`: adapt the pattern originally, never copy text/art/code/UI, keep approval gate + synthetic/public-data rules.
+
+Human language: [docs/human-language-policy.md](docs/human-language-policy.md) — mandatory labels only, plain wording elsewhere.

@@ -311,7 +311,7 @@
 
   <h2 id="demo"><span class="kicker">Interactive demo</span>Try it — synthetic cases only</h2>
   <p class="sub">This is the real product loop, running client-side with the same rules as
-    the Python core in this repo (rule-based mock, no AI key, nothing leaves your browser).
+    the Python core in this repo (rule-based mock, no model key, nothing leaves your browser).
     Approve actions write to the mock audit log at the bottom of the demo.</p>
   <div class="demo-banner" role="note"><strong>Synthetic demo — no PHI.</strong>
     Use the preset cases, or type made-up text only. Do not paste real patient
@@ -431,7 +431,7 @@ We are appealing the denial for MRI lumbar spine (CPT 72148, ICD-10 M54.5) for s
   </div>
 
   <h2 id="safety"><span class="kicker">Trust by design</span>Approval &amp; audit</h2>
-  <p class="sub">The differentiator is human-gated trust, not raw AI. Detail:
+  <p class="sub">The differentiator is human-gated trust, not raw automation. Detail:
     <a href="06-production-readiness.md">06 — Production readiness</a> ·
     <a href="07-security-and-compliance.md">07 — Security and compliance</a> ·
     <a href="08-evaluation-plan.md">08 — Evaluation plan</a>.</p>
@@ -482,7 +482,7 @@ We are appealing the denial for MRI lumbar spine (CPT 72148, ICD-10 M54.5) for s
       <tr><td>Landing + demo</td><td>Cloudflare Pages</td><td>500 builds/mo, unlimited static requests; commercial use OK — unlike GitHub Pages (public, not for commercial SaaS) or Vercel Hobby (non-commercial)</td></tr>
       <tr><td>Demo API</td><td>Pages Functions / Workers</td><td>100k requests/day free, 10 ms CPU — thin API only, hard cap instead of surprise bills</td></tr>
       <tr><td>Database (if needed)</td><td>Cloudflare D1</td><td>10 DBs, 500 MB each, 5 GB total — synthetic cases + waitlist only. Supabase free is the alternative (pauses when idle, no HIPAA claim)</td></tr>
-      <tr><td>AI</td><td>Rules mock first; Groq optional</td><td>Demo works with AI off; Groq free is rate-limited, synthetic prompts only, mock fallback</td></tr>
+      <tr><td>Drafting help</td><td>Rules mock first; Groq optional</td><td>Demo works with drafting help off; Groq free is rate-limited, practice prompts only, mock fallback</td></tr>
       <tr><td>Monitoring / analytics</td><td>Sentry / PostHog</td><td>5k errors/mo · 1M events/mo free — scrubbed, counts only, never case text</td></tr>
       <tr><td>Email</td><td>Resend</td><td>3k emails/mo free — waitlist only, never case content</td></tr>
       <tr><td>Real clinic data</td><td><strong>Not on free tiers</strong></td><td>HIPAA/BAA gate: signed BAAs, security review, clinic agreement, approved budget</td></tr>
@@ -583,7 +583,7 @@ We are appealing the denial for MRI lumbar spine (CPT 72148, ICD-10 M54.5) for s
       approved budget. Until then: synthetic data only, everywhere.</p>
   </details>
   <details>
-    <summary>Does the AI ever send or submit anything?</summary>
+    <summary>Does it ever send or submit anything?</summary>
     <p>No. There is no auto-submit path. Drafts are administrative, a named human
       reviewer approves with a timestamp, incomplete packets cannot be exported,
       and every action lands in the audit log.</p>
