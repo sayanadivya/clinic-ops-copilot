@@ -1,0 +1,61 @@
+# SKILLS.md — Clinic Ops Copilot skills, workflows, and agents
+
+How work gets done in this repo. Problem-solving FDE product: documents live
+in this repo only, named 01–10 (see README). Portfolio-first; synthetic data
+only. Agent operating rules: `AGENTS.md`. Contribution rules:
+`CONTRIBUTING.md`.
+
+## Hard rules (every skill, every agent)
+- **Synthetic data only — no PHI, ever.** PII-pattern input is flagged and
+  blocked from export. No real patient/clinic/employer data anywhere.
+- No employer IP; never access HSTM/CloudCME. Original code/content only.
+- **No auto-submit.** Drafts are administrative; a named human reviewer owns
+  every submission. Export blocked without reviewer + timestamp + complete
+  packet.
+- No medical-necessity advice. Every extracted field carries a citation
+  (source line); missing = flagged, never invented.
+- Human gates: no auto-merge, deploy, spend, message, or publish without
+  Divya's approval. Free tiers first; keys via env/vault only.
+
+## Core skills / workflows
+| Skill | What it does | Where |
+|---|---|---|
+| Inbox triage | Classify urgent/billing/scheduling/general, priority, routing (urgent → nurse queue), draft reply | `src/pacopilot/triage.py`, `prompts/triage-v1.md`, `schemas/triage.schema.json` |
+| Cited extraction | Extract prior-auth/denial fields with source-line citations | `src/pacopilot/extraction.py`, `prompts/extract-v1.md`, `schemas/extraction.schema.json` |
+| Completeness checklist | Flag missing packet items, never invent | `src/pacopilot/checklist.py`, `schemas/checklist.schema.json` |
+| Draft packet letter | Administrative draft for human edit/approve | `src/pacopilot/pipeline.py`, `prompts/draft-v1.md` |
+| Human approval gate | Named reviewer + timestamp required; PII/injection flags block approval | `src/pacopilot/approval.py`, `schemas/approval.schema.json` |
+| Audit log | SHA-256 chained entries for every action | `src/pacopilot/audit.py`, `schemas/audit.schema.json` |
+| Validation | PII/injection scanning on all input | `src/pacopilot/validation.py` |
+| Golden evals | 8 prior-auth + 4 triage synthetic items; smoke scoring | `evals/golden/`, `src/pacopilot/evals.py`, `scripts/run_evals.py` |
+| Demo | Full loop; export blocked pre-approval, packet after | `scripts/demo.py`, `examples/` |
+| Tests | Gate, audit, checklist, triage routing | `tests/test_core.py`, `tests/test_triage.py` |
+
+## Agent workflow (FDE build loop)
+1. Read docs 01–04 (business case → user problems/solutions →
+   personas/interview guide → requirements) before coding a feature.
+   Discovery first: validate problem with clinic users using doc 03 script.
+2. One phase at a time, small reviewable change, reuse existing helpers,
+   no new dependency without asking.
+3. Evals before/after any prompt/model change; ship only if no regression.
+   Eval smoke numbers are not quality claims.
+4. Verify before claiming done: run tests/demo/evals, attach proof.
+5. Log decisions in `docs/10-decisions.md`; production/security/compliance
+   in docs 06–07; demo from `docs/09-demo-script.md`.
+
+## How to run
+```bash
+python3 -m unittest discover -s tests   # 14 tests
+python3 scripts/demo.py                 # full loop, synthetic only
+python3 scripts/run_evals.py            # golden-set smoke score
+```
+Python standard library only. No installs, no key, $0.
+
+## Status & next steps
+- Starter built 2026-12-24: both modules, shared approval gate + audit log,
+  14 tests passing. Private repo: sayanadivya/clinic-ops-copilot
+  (snapshot pushes). Nothing deployed/published.
+- Next: Divya decisions week of 2026-12-28 (stack/provider, hours across
+  QA + Clinic + Tiroo, discovery interviews), then MVP build per doc 04.
+- Success = auditable packet/triage loop a clinic reviewer trusts; metrics
+  in `docs/02-user-problems-and-solutions.md`.

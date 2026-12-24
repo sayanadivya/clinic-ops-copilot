@@ -1,24 +1,44 @@
 # Clinic Ops Copilot (working name)
 
-Portfolio-first FDE product for small clinics. **Synthetic data only — no PHI, no employer IP, no auto-submit, ever.**
-Chosen by Divya 2026-12-24 as personal @sayanadivya project #2 (product end-to-end, FDE approach);
-project #1 is QA-specific ai-qa-assistant.
+Portfolio-first FDE product for small clinics. **Synthetic data only — no PHI,
+no employer IP, no auto-submit, ever.** Chosen by Divya 2026-12-24 as personal
+@sayanadivya project #2 (product end-to-end, FDE approach); project #1 is the
+QA-specific ai-qa-assistant. Private repo: `sayanadivya/clinic-ops-copilot`.
 
-Modules: (1) Clinic inbox triage — classify/prioritize/draft reply, urgent escalates to nurse queue. (2) Prior-auth/denial packet. Shared human approval gate, audit log, evals.
+**Start here:** [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
+[AGENTS.md](AGENTS.md) (agent operating rules) ·
+[CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
 
-Flow: synthetic denial/prior-auth text -> cited extraction -> completeness checklist ->
-draft packet letter -> **human approve/edit gate** -> export packet + audit log.
+## Purpose — the two modules
+1. **Clinic inbox triage** — classify urgent/billing/scheduling/general,
+   prioritize, route (urgent escalates to nurse queue), draft reply.
+2. **Prior-auth / denial packet** — synthetic denial/prior-auth text → cited
+   extraction → completeness checklist → draft packet letter → **human
+   approve/edit gate** → export packet + audit log.
 
-## Run (stdlib only, no installs)
+Shared: human approval gate, SHA-256 audit log, golden evals. Problem
+evidence, users, and how each module resolves each problem:
+[docs/02](docs/02-user-problems-and-solutions.md). Business case:
+[docs/01](docs/01-business-case.md).
+
+## How to run (stdlib only, no installs, no key, $0)
+```bash
+python3 -m unittest discover -s tests   # 14 tests
+python3 scripts/demo.py                 # full loop; export blocked pre-approval
+python3 scripts/run_evals.py            # golden-set smoke score (not a quality claim)
 ```
-python3 scripts/demo.py
-python3 scripts/run_evals.py
-python3 -m unittest discover -s tests
-```
-## Safety
-- Synthetic cases only; PII-pattern input is flagged and blocked from export.
-- No medical-necessity advice; draft is administrative, human reviewer owns submission.
-- Every extracted field carries a citation (source line); missing = flagged, never invented.
+
+## Repo structure
+| Path | What |
+|---|---|
+| `src/pacopilot/` | Core: triage, extraction, checklist, pipeline, approval gate, audit, validation, evals |
+| `schemas/` | JSON Schemas: case, triage, extraction, checklist, approval, audit |
+| `prompts/` | Versioned prompt templates: triage/extract/draft v1 |
+| `evals/golden/` | 8 prior-auth + 4 triage synthetic golden items |
+| `examples/` | Synthetic denial + inbox samples |
+| `tests/` | unittest suite (gate, audit, checklist, triage) |
+| `scripts/` | `demo.py`, `run_evals.py` |
+| `docs/` | Documents 01–10, in this repo only (below) |
 
 ## Documents (in this repo only)
 1. [01 — Business case](docs/01-business-case.md)
@@ -31,3 +51,30 @@ python3 -m unittest discover -s tests
 8. [08 — Evaluation plan](docs/08-evaluation-plan.md)
 9. [09 — Demo script](docs/09-demo-script.md)
 10. [10 — Decisions](docs/10-decisions.md)
+
+## Safety / approval (hard rules)
+- Synthetic cases only; PII-pattern input is flagged and blocked from export.
+- No medical-necessity advice; draft is administrative, human reviewer owns
+  submission. No auto-submit, ever.
+- Every extracted field carries a citation (source line); missing = flagged,
+  never invented.
+- Export requires named reviewer + timestamp + complete packet.
+- No deploy/spend/message/publish without Divya's approval. Keys via
+  env/vault only (`.env.example` names only); never commit secrets.
+
+## Status
+Starter built 2026-12-24: both modules, shared approval gate + audit log,
+14 tests passing, eval smoke runs. Nothing deployed, published, or connected
+to any account. Snapshot pushes to the private GitHub repo; local git history
+is the full record.
+
+## Next steps
+1. Week of 2026-12-28 laptop session: stack/provider decision, hours across
+   QA + Clinic + Tiroo, record in [docs/10](docs/10-decisions.md).
+2. FDE discovery: clinic user interviews using
+   [docs/03](docs/03-user-personas-and-interview-guide.md) script.
+3. MVP build per [docs/04](docs/04-product-requirements.md); evals before/after
+   every prompt/model change ([docs/08](docs/08-evaluation-plan.md)).
+
+## License
+Private/proprietary until Divya decides (see `LICENSE`).
