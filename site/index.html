@@ -1,24 +1,71 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinic Ops Copilot — Live Demo</title>
-<style>body{font-family:system-ui;background:#07111f;color:#e6f1ff;margin:0;padding:24px;max-width:1100px;margin:auto}.card{background:#0d1b2e;padding:18px;border-radius:16px;margin:14px 0}button{background:#2dd4bf;border:0;padding:9px 14px;border-radius:10px;cursor:pointer}button:disabled{opacity:.4}.tag{color:#2dd4bf;font-size:12px;letter-spacing:.08em}li{margin:8px 0}label{display:block;margin:6px 0}</style></head><body>
-<p class="tag">LIVE DEMO · SYNTHETIC DATA · NO REAL PATIENTS</p><h1>Clinic Ops Copilot, live.</h1>
-<p>Inbox triage + prior-auth / denial packets for small clinics. Human approval always.</p>
-<div class="card"><h2>Queue</h2><p id="stats"></p>
-<button onclick="filterQ('all')">All</button> <button onclick="filterQ('urgent')">Urgent</button> <button onclick="filterQ('packet')">Packets</button> <button onclick="resetQ()">Reset</button>
-<ul id="inbox"></ul></div>
-<div class="card"><h2>Packet &amp; approval</h2><div id="packet">Select a message.</div>
+<style>
+:root{--ink:#14202f;--muted:#5a6b7d;--line:#dde5ee;--bg:#f4f7fb;--navy:#0f2a4a;--teal:#0e7c86;--soft:#e6f4f5;--amber:#9a6a12;--amberbg:#fdf3dd;--green:#1c7a3f;--greenbg:#e7f5ec;--red:#b3261e;--redbg:#fdeceb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(135deg,#0a1f3a,#123a63 55%,#0e7c86 135%);color:#fff;padding:56px 22px 42px}
+.inner,.wrap{max-width:1060px;margin:auto}.wrap{padding:28px 22px 64px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:#9fd8dc;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:0 0 14px}.lede{color:#d7e6f5;font-size:19px;max-width:780px;margin:0 0 22px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;padding:0;list-style:none}.badges li{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:13px;background:rgba(255,255,255,.08)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 22px}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr!important}}
+.stat,.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(15,42,74,.07);padding:18px 20px}
+.stat b{font-size:30px;color:var(--navy);display:block;line-height:1.1}.stat span{color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+h2{color:var(--navy);margin:0 0 6px;font-size:24px}.sub{color:var(--muted);margin:0 0 16px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:650;cursor:pointer;font-family:inherit}
+.btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);width:100%;padding:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.msg{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;cursor:pointer}.msg:hover{border-color:var(--teal)}.msg.sel{border-color:var(--teal);background:var(--soft)}
+.msg h3{margin:0 0 4px;font-size:16px;color:var(--navy)}.meta{color:var(--muted);font-size:13.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 8px;margin-right:6px}
+.urgent{background:var(--redbg);color:var(--red)}.packet{background:var(--amberbg);color:var(--amber)}.routine{background:var(--soft);color:var(--teal)}.done{background:var(--greenbg);color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--muted);width:38%}
+label{display:block;margin:10px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+ul{padding-left:20px}.small{font-size:14px;color:var(--muted)}
+</style></head><body>
+<header><div class="inner"><p class="eyebrow">LIVE DEMO · SYNTHETIC DATA · NO REAL PATIENTS</p>
+<h1>Clinic Ops Copilot, live.</h1>
+<p class="lede">Inbox triage + prior-auth / denial packets for small clinics. Every packet shows its evidence and sources — a human approves before anything is sent.</p>
+<ul class="badges"><li>Human approval always</li><li>Evidence cited per field</li><li>Audit log</li><li>Synthetic data only</li></ul></div></header>
+<div class="wrap">
+<div class="stats"><div class="stat"><b id="sTotal">8</b><span>messages in queue</span></div><div class="stat"><b id="sUrgent">2</b><span>urgent</span></div><div class="stat"><b id="sPackets">3</b><span>packets to prepare</span></div><div class="stat"><b id="sDone">0</b><span>approved &amp; queued</span></div></div>
+<div class="grid">
+<section class="card"><h2>Queue</h2><p class="sub">Open a message to see patient context, evidence links and the packet to approve.</p>
+<div class="row"><button class="btn on" data-f="all" onclick="filterQ('all',this)">All</button><button class="btn" data-f="urgent" onclick="filterQ('urgent',this)">Urgent</button><button class="btn" data-f="packet" onclick="filterQ('packet',this)">Packets</button><button class="btn" onclick="resetQ()">Reset</button></div>
+<div id="inbox"></div></section>
+<section class="card"><h2>Packet &amp; approval</h2><p class="sub">Check the evidence, then approve. Nothing sends without you.</p>
+<div id="packet"><p class="small">Select a message from the queue.</p></div>
 <label><input type="checkbox" id="ev1" onchange="gate()"> Clinical notes attached</label>
 <label><input type="checkbox" id="ev2" onchange="gate()"> Insurance eligibility checked</label>
 <label><input type="checkbox" id="ev3" onchange="gate()"> Codes verified</label>
-<button id="approve" disabled onclick="approve()">Approve &amp; queue</button></div>
-<div class="card"><h2>Audit log</h2><ul id="audit"></ul></div>
-<p><a style="color:#2dd4bf" href="https://sayanadivya.pages.dev">Divya Sayana portfolio</a> · <a style="color:#2dd4bf" href="https://github.com/sayanadivya/clinic-ops-copilot">GitHub</a></p>
+<button class="btn primary" id="approve" disabled onclick="approve()">Approve &amp; queue</button>
+<h2 style="margin-top:26px;font-size:20px">Audit log</h2><ul id="audit" class="small"><li>No approvals yet.</li></ul></section>
+</div>
+<p class="small" style="margin-top:24px"><a href="https://sayanadivya.pages.dev">Divya Sayana portfolio</a> · <a href="https://github.com/sayanadivya/clinic-ops-copilot">GitHub repo</a> · <a href="how-built/">See how I built it</a> · <a href="admin/">Admin</a></p>
+</div>
 <script>
-const msgs=[["Urgent: refill request","urgent"],["Prior-auth: MRI","packet"],["Denial appeal: labs","packet"],["Appointment reschedule","all"],["Urgent: lab result follow-up","urgent"],["Prior-auth: therapy","packet"],["Billing question","all"],["Referral letter","all"]];
-let done=new Set(),sel=null;
-function render(f="all"){document.getElementById("inbox").innerHTML=msgs.map((m,i)=>({m,i})).filter(x=>f==="all"||x.m[1]===f).map(x=>`<li>${done.has(x.i)?"✅":"•"} ${x.m[0]} <button onclick="pick(${x.i})">Open</button></li>`).join("");document.getElementById("stats").textContent=`8 messages · ${done.size} approved · ${8-done.size} pending`;}
-function filterQ(f){render(f)} function resetQ(){done.clear();sel=null;document.querySelectorAll("input[type=checkbox]").forEach(c=>c.checked=false);document.getElementById("packet").innerHTML="";document.getElementById("audit").innerHTML="";render()}
-function pick(i){sel=i;document.querySelectorAll("input[type=checkbox]").forEach(c=>c.checked=false);document.getElementById("packet").textContent="Packet preview: "+msgs[i][0]+" — evidence checklist below must be complete.";gate()}
-function gate(){document.getElementById("approve").disabled=!(sel!==null&&ev1.checked&&ev2.checked&&ev3.checked)}
-function approve(){done.add(sel);document.getElementById("audit").innerHTML+=`<li>${new Date().toLocaleTimeString()} approved: ${msgs[sel][0]}</li>`;render()}
+const msgs=[
+{t:"Urgent: refill request",k:"urgent",p:"Patient A (synthetic)",d:"Refill due today; last fill 30 days ago.",due:"Today",src:"Pharmacy message",links:[["Medication list","#"],["Last visit note","#"]]},
+{t:"Prior-auth: MRI",k:"packet",p:"Patient B (synthetic)",d:"MRI lumbar spine; conservative therapy documented 6 weeks.",due:"2 days",src:"Order + payer portal",links:[["Clinical notes","#"],["Eligibility check","#"],["Payer criteria","#"]]},
+{t:"Denial appeal: labs",k:"packet",p:"Patient C (synthetic)",d:"Labs denied as not medically necessary; diagnosis supports test.",due:"5 days",src:"Denial letter",links:[["Denial letter","#"],["Lab order","#"],["Appeal template","#"]]},
+{t:"Appointment reschedule",k:"routine",p:"Patient D (synthetic)",d:"Wants morning slot next week.",due:"3 days",src:"Patient portal",links:[["Schedule","#"]]},
+{t:"Urgent: lab result follow-up",k:"urgent",p:"Patient E (synthetic)",d:"Abnormal result needs clinician review and patient reply.",due:"Today",src:"Lab interface",links:[["Lab result","#"],["Draft reply","#"]]},
+{t:"Prior-auth: therapy",k:"packet",p:"Patient F (synthetic)",d:"PT visits beyond initial authorization.",due:"4 days",src:"Therapy notes",links:[["Therapy notes","#"],["Eligibility check","#"]]},
+{t:"Billing question",k:"routine",p:"Patient G (synthetic)",d:"Asks why balance differs from estimate.",due:"1 week",src:"Billing inbox",links:[["Statement","#"]]},
+{t:"Referral letter",k:"routine",p:"Patient H (synthetic)",d:"Referral to cardiology, records attached.",due:"1 week",src:"Fax inbox",links:[["Referral letter","#"],["Records","#"]]}];
+let done=new Set(),sel=null,cur="all";
+function tag(k){return k==="urgent"?"Urgent":k==="packet"?"Packet":"Routine"}
+function render(){document.getElementById("inbox").innerHTML=msgs.map((m,i)=>({m,i})).filter(x=>cur==="all"||x.m.k===cur).map(x=>`<div class="msg ${sel===x.i?"sel":""}" onclick="pick(${x.i})"><span class="tag ${x.m.k}">${tag(x.m.k)}</span>${done.has(x.i)?'<span class="tag done">Approved</span>':""}<h3>${x.m.t}</h3><div class="meta">${x.m.p} · Due ${x.m.due} · ${x.m.src}</div><div class="meta">${x.m.d}</div></div>`).join("");
+document.getElementById("sDone").textContent=done.size;}
+function filterQ(f,el){cur=f;document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("on",b===el));render()}
+function resetQ(){done.clear();sel=null;document.querySelectorAll("input[type=checkbox]").forEach(c=>c.checked=false);document.getElementById("packet").innerHTML='<p class="small">Select a message from the queue.</p>';document.getElementById("audit").innerHTML="<li>No approvals yet.</li>";gate();render()}
+function pick(i){sel=i;document.querySelectorAll("input[type=checkbox]").forEach(c=>c.checked=false);const m=msgs[i];
+document.getElementById("packet").innerHTML=`<span class="tag ${m.k}">${tag(m.k)}</span><h3 style="color:var(--navy);margin:6px 0">${m.t}</h3><table>
+<tr><td>Patient</td><td>${m.p}</td></tr><tr><td>Summary</td><td>${m.d}</td></tr><tr><td>Due</td><td>${m.due}</td></tr><tr><td>Source</td><td>${m.src}</td></tr>
+<tr><td>Evidence</td><td>${m.links.map(l=>`<a href="${l[1]}" onclick="return false">${l[0]}</a>`).join(" · ")}</td></tr>
+<tr><td>Next step</td><td>Complete checklist, then Approve &amp; queue. Human sends.</td></tr></table>`;gate();render()}
+function gate(){document.getElementById("approve").disabled=!(sel!==null&&ev1.checked&&ev2.checked&&ev3.checked&&!done.has(sel))}
+function approve(){done.add(sel);const a=document.getElementById("audit");if(done.size===1)a.innerHTML="";a.innerHTML+=`<li>${new Date().toLocaleTimeString()} approved: ${msgs[sel].t} (${msgs[sel].p})</li>`;gate();render()}
 render();
 </script></body></html>
