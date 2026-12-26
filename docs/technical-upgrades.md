@@ -24,3 +24,4 @@ create table audit_log(id uuid primary key, created_at timestamptz default now()
 - Portfolio https://sayanadivya.pages.dev
 - AI QA https://ai-qa-assistant.pages.dev /admin
 - Clinic https://clinic-ops-copilot.pages.dev /admin
+Supabase tables queue/audit_log, PostHog counts-only, PDF packet via print, alerts on pending urgent.
