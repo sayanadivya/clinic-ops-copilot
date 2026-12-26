@@ -9,7 +9,7 @@ Inbox triage and prior-auth packet preparation for small clinics.
 | How I built it | https://clinic-ops-copilot.pages.dev/how-built/ |
 | Admin (private) | https://clinic-ops-copilot.pages.dev/admin/ |
 
-## What it does
+## The MVP loop
 
 1. **Inbox triage** — classifies messages by urgency and type, prioritizes the queue, drafts replies for review.
 2. **Prior-auth / denial packet** — extracts cited facts, runs an evidence checklist, drafts the packet, and waits for human approval before export.
@@ -18,13 +18,21 @@ Shared: human approval gate, audit log, golden evals.
 
 ## Architecture
 
-Client → Cloudflare Pages → Pages Functions → triage/packet engine → human approval.
+```mermaid
+flowchart LR
+  U[User] --> CF[Cloudflare Pages]
+  CF --> FN[Pages Functions]
+  FN --> EN[Triage / packet engine]
+  EN --> HA[Human approval]
+  FN --> DB[(Supabase)]
+  FN --> PH[PostHog alerts]
+```
 Data: Supabase Postgres. Observability: structured logs, PostHog alerts, evals, health checks.
 Delivery: GitHub → Cloudflare Pages (output: `site`, Functions: `functions/`).
 
 Details: [Technical upgrades](docs/technical-upgrades.md) · [Architecture](docs/05-architecture.md)
 
-## Run locally
+## What runs today (no installs, no key, $0)
 
 ```bash
 python3 -m unittest discover -s tests
@@ -32,7 +40,7 @@ python3 scripts/demo.py
 python3 scripts/run_evals.py
 ```
 
-## Repo structure
+## Repo map
 
 | Path | What |
 |---|---|
@@ -46,7 +54,7 @@ python3 scripts/run_evals.py
 | `tests/` | Test suite |
 | `docs/` | Product documents 01–10 |
 
-## Documents
+## Documents (in this repo only)
 
 1. [Business case](docs/01-business-case.md)
 2. [User problems and solutions](docs/02-user-problems-and-solutions.md)
@@ -60,3 +68,40 @@ python3 scripts/run_evals.py
 10. [Decisions](docs/10-decisions.md)
 
 See also [SKILLS.md](SKILLS.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md).
+
+## Stack decision
+
+| Layer | Choice |
+|---|---|
+| Hosting | Cloudflare Pages |
+| API | Pages Functions |
+| Database | Supabase Postgres |
+| Analytics / alerts | PostHog |
+| Logs | Structured JSON, no PII |
+| Evals | Golden tests |
+| Monitoring | Health checks |
+
+## Setup status
+
+- Live demo, admin, and how-built pages deployed on Cloudflare Pages from GitHub.
+- Admin password gated. Synthetic data only.
+
+## Safety rules
+
+- No real patient data in the demo.
+- Human approval before any export.
+- Secrets only in environment variables, never in code.
+
+## License
+
+See [LICENSE](LICENSE).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## Links
+
+- Portfolio: https://sayanadivya.pages.dev/
+- Live demo: https://clinic-ops-copilot.pages.dev/
+- How I built it: https://clinic-ops-copilot.pages.dev/how-built/
