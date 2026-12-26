@@ -49,3 +49,7 @@
 ## 6. Out of scope (MVP)
 
 Real PHI, EHR/fax/payer integrations (simulated only), auto-submit, voice, billing-code assignment decisions, medical-necessity advice.
+
+
+## Current flow
+Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checklist per item -> doctor approval queue -> audit log. Architecture: Cloudflare Pages/Functions, triage/packet engine, Supabase, PostHog, logs/evals/alerts/monitoring.

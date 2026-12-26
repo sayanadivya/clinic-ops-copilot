@@ -108,3 +108,7 @@ See [SECURITY.md](SECURITY.md).
 
 Next steps after triage: prior-auth packet download, denial appeal draft, patient reply draft, doctor approval queue with audit log. Synthetic data only, human approval before sending.
 Queue filters All/Urgent/Packets, checklist isolation per item, reset clears state, audit log.
+
+
+## Current flow
+Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checklist per item -> doctor approval queue -> audit log. Architecture: Cloudflare Pages/Functions, triage/packet engine, Supabase, PostHog, logs/evals/alerts/monitoring.

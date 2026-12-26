@@ -81,3 +81,7 @@ Python standard library only. No installs, no key, $0.
 - Before adding a feature/format from a saved reel/video, check `docs/saved-concepts-applied-2026-12-24.md`: adapt the pattern originally, never copy text/art/code/UI, keep approval gate + synthetic/public-data rules.
 
 Human language: [docs/human-language-policy.md](docs/human-language-policy.md) — mandatory labels only, plain wording elsewhere.
+
+
+## Current flow
+Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checklist per item -> doctor approval queue -> audit log. Architecture: Cloudflare Pages/Functions, triage/packet engine, Supabase, PostHog, logs/evals/alerts/monitoring.

@@ -941,3 +941,7 @@ hash-only audit, no employer IP/data.
 re-verify every limit on the day of any signup and update both files.
 Next review: the week-of-2026-12-28 laptop session with Divya, or earlier
 if any §14 trigger fires.*
+
+
+## Current flow
+Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checklist per item -> doctor approval queue -> audit log. Architecture: Cloudflare Pages/Functions, triage/packet engine, Supabase, PostHog, logs/evals/alerts/monitoring.

@@ -52,3 +52,7 @@ No PHI schema or vendor chosen. Real PHI only after the HIPAA/BAA gate
 Divya-approved budget): free-stack §3, technical-architecture §5.4/§13.3,
 docs [06](06-production-readiness.md) and [07](07-security-and-compliance.md).
 **No real PHI on free tiers, ever.**
+
+
+## Current flow
+Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checklist per item -> doctor approval queue -> audit log. Architecture: Cloudflare Pages/Functions, triage/packet engine, Supabase, PostHog, logs/evals/alerts/monitoring.
