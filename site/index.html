@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinic Ops Copilot — Live Demo</title>
+<style>body{font-family:system-ui;background:#07111f;color:#e6f1ff;margin:0;padding:24px;max-width:1100px;margin:auto}.card{background:#0d1b2e;padding:18px;border-radius:16px;margin:14px 0}button{background:#2dd4bf;border:0;padding:9px 14px;border-radius:10px;cursor:pointer}button:disabled{opacity:.4}.tag{color:#2dd4bf;font-size:12px;letter-spacing:.08em}li{margin:8px 0}label{display:block;margin:6px 0}</style></head><body>
+<p class="tag">LIVE DEMO · SYNTHETIC DATA · NO REAL PATIENTS</p><h1>Clinic Ops Copilot, live.</h1>
+<p>Inbox triage + prior-auth / denial packets for small clinics. Human approval always.</p>
+<div class="card"><h2>Queue</h2><p id="stats"></p>
+<button onclick="filterQ('all')">All</button> <button onclick="filterQ('urgent')">Urgent</button> <button onclick="filterQ('packet')">Packets</button> <button onclick="resetQ()">Reset</button>
+<ul id="inbox"></ul></div>
+<div class="card"><h2>Packet &amp; approval</h2><div id="packet">Select a message.</div>
+<label><input type="checkbox" id="ev1" onchange="gate()"> Clinical notes attached</label>
+<label><input type="checkbox" id="ev2" onchange="gate()"> Insurance eligibility checked</label>
+<label><input type="checkbox" id="ev3" onchange="gate()"> Codes verified</label>
+<button id="approve" disabled onclick="approve()">Approve &amp; queue</button></div>
+<div class="card"><h2>Audit log</h2><ul id="audit"></ul></div>
+<p><a style="color:#2dd4bf" href="https://sayanadivya.pages.dev">Divya Sayana portfolio</a> · <a style="color:#2dd4bf" href="https://github.com/sayanadivya/clinic-ops-copilot">GitHub</a></p>
+<script>
+const msgs=[["Urgent: refill request","urgent"],["Prior-auth: MRI","packet"],["Denial appeal: labs","packet"],["Appointment reschedule","all"],["Urgent: lab result follow-up","urgent"],["Prior-auth: therapy","packet"],["Billing question","all"],["Referral letter","all"]];
+let done=new Set(),sel=null;
+function render(f="all"){document.getElementById("inbox").innerHTML=msgs.map((m,i)=>({m,i})).filter(x=>f==="all"||x.m[1]===f||x.m[1]==="all").map(x=>`<li>${done.has(x.i)?"✅":"•"} ${x.m[0]} <button onclick="pick(${x.i})">Open</button></li>`).join("");document.getElementById("stats").textContent=`8 messages · ${done.size} approved · ${8-done.size} pending`;}
+function filterQ(f){render(f)} function resetQ(){done.clear();sel=null;document.getElementById("audit").innerHTML="";render()}
+function pick(i){sel=i;document.getElementById("packet").textContent="Packet preview: "+msgs[i][0]+" — evidence checklist below must be complete.";gate()}
+function gate(){document.getElementById("approve").disabled=!(sel!==null&&ev1.checked&&ev2.checked&&ev3.checked)}
+function approve(){done.add(sel);document.getElementById("audit").innerHTML+=`<li>${new Date().toLocaleTimeString()} approved: ${msgs[sel][0]}</li>`;render()}
+render();
+</script></body></html>

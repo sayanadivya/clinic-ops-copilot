@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Clinic Ops Copilot — Admin</title>
+<style>body{font-family:system-ui;background:#07111f;color:#e6f1ff;padding:24px;max-width:900px;margin:auto}.card{background:#0d1b2e;padding:18px;border-radius:16px;margin:14px 0}button{background:#2dd4bf;border:0;padding:9px 14px;border-radius:10px}input{padding:9px;border-radius:8px}</style></head><body>
+<h1>Clinic Ops Copilot — Admin</h1><p>Divya only. Architecture, evals, logs, DB, alerts, monitoring.</p>
+<div class="card"><input type="password" id="pw" placeholder="Admin password"> <button onclick="unlock()">Unlock docs</button><p id="msg"></p></div>
+<div id="docs"></div>
+<script>async function unlock(){const r=await fetch("/api/admin-docs",{method:"POST",headers:{"x-admin-password":document.getElementById("pw").value}});if(!r.ok){document.getElementById("msg").textContent="Locked ("+r.status+"). Admin password secret may not be set yet.";return;}document.getElementById("docs").innerHTML=await r.text();}</script>
+</body></html>
