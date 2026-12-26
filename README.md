@@ -107,3 +107,4 @@ See [SECURITY.md](SECURITY.md).
 - How I built it: https://clinic-ops-copilot.pages.dev/how-built/
 
 Next steps after triage: prior-auth packet download, denial appeal draft, patient reply draft, doctor approval queue with audit log. Synthetic data only, human approval before sending.
+Queue filters All/Urgent/Packets, checklist isolation per item, reset clears state, audit log.
