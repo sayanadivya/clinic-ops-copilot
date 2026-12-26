@@ -12,10 +12,10 @@ assumption, not a provider promise. **** = a choice proposed here
 for Divya to approve or change. Free tiers change often — re-check every
 cited limit on the day of signup.
 
-Related: [05 Architecture](05-architecture.md) ·
-[06 Production readiness](06-production-readiness.md) ·
-[07 Security & compliance](07-security-and-compliance.md) ·
-[10 Decisions](10-decisions.md) · [Overview / demo](overview.html)
+Related: 05 Architecture ·
+06 Production readiness ·
+07 Security & compliance ·
+10 Decisions · [Overview / demo](overview.html)
 
 ---
 
@@ -90,8 +90,8 @@ Never store anything a visitor types that could be PHI; see §6 input rules.
 Rules for any AI call, free or paid:
 - Synthetic text only; the same PII-pattern blocking as the core runs first.
 - Every extracted field still needs a citation; missing = flagged, never invented.
-- Evals before/after any model/prompt change ([08](08-evaluation-plan.md));
-  a rate-limited free model is a demo aid, not a quality claim.
+- Evals before/after any model/prompt change (08);
+ a rate-limited free model is a demo aid, not a quality claim.
 - No provider trains on or retains our prompts without Divya approving terms.
 
 ### 2.5 Auth, monitoring, analytics, email
@@ -121,20 +121,20 @@ claim on free, and the same is true in substance for the others. Therefore:
 
 Gate checklist (all required before Stage C data touches any system):
 1. **BAAs signed** with every vendor that would store/process/transmit PHI
-   (hosting, database, AI provider, email, monitoring) — which in practice
-   means paid, HIPAA-eligible plans or a HIPAA-focused host.
-2. **Security review** per [07](07-security-and-compliance.md): encryption in
-   transit/at rest, access controls + least privilege, audit log retention,
-   backups, incident response, vulnerability management.
+ (hosting, database, AI provider, email, monitoring) — which in practice
+ means paid, HIPAA-eligible plans or a HIPAA-focused host.
+2. **Security review** per 07: encryption in
+ transit/at rest, access controls + least privilege, audit log retention,
+ backups, incident response, vulnerability management.
 3. **Clinic agreement**: scope, roles (who is the covered entity / business
-   associate), data ownership, retention/deletion, breach notification.
+ associate), data ownership, retention/deletion, breach notification.
 4. **Clinical safety review**: urgent-escalation recall measured on a real
-   eval set, human gate enforced in code, shadow-mode rollout plan
-   ([06](06-production-readiness.md)).
+ eval set, human gate enforced in code, shadow-mode rollout plan
+ (06).
 5. **Legal/insurance check**: employer side-project policy confirmed,
-   business entity + liability insurance considered, no employer IP/data.
+ business entity + liability insurance considered, no employer IP/data.
 6. **Budget approved by Divya**: Stage C is a spending decision, made with
-   real quotes, not free-tier arithmetic.
+ real quotes, not free-tier arithmetic.
 
 Until then, every screen, doc, and demo says **"Synthetic data only — no
 PHI"**, and the product refuses PII-pattern input rather than storing it.
@@ -145,25 +145,25 @@ PHI"**, and the product refuses PII-pattern input rather than storing it.
 
 ```
 Visitor browser
-  └─ Cloudflare Pages (static)          ← docs/overview.html, one file,
-       │                                   no external assets, works offline
-       ├─ (optional) Pages Functions    ← thin API: waitlist, feedback,
-       │    └─ Cloudflare D1            ←   saved synthetic cases only
-       │    └─ Groq (synthetic only)    ← optional live-AI demo, mock fallback
-       ├─ Sentry (scrubbed errors)      ← no user text, ever
-       ├─ PostHog (counts only)         ← no PHI, no free-text properties
-       └─ Resend (waitlist email)       ← no case content, ever
+ └─ Cloudflare Pages (static) ← docs/overview.html, one file,
+ │ no external assets, works offline
+ ├─ (optional) Pages Functions ← thin API: waitlist, feedback,
+ │ └─ Cloudflare D1 ← saved synthetic cases only
+ │ └─ Groq (synthetic only) ← optional live-AI demo, mock fallback
+ ├─ Sentry (scrubbed errors) ← no user text, ever
+ ├─ PostHog (counts only) ← no PHI, no free-text properties
+ └─ Resend (waitlist email) ← no case content, ever
 ```
 
 Why this shape:
 - **Static-first:** the demo is fully interactive with zero backend, so it
-  cannot break because a free database paused or an AI rate limit hit.
+ cannot break because a free database paused or an AI rate limit hit.
 - **One vendor core** (Cloudflare) = one account, one dashboard, one set of
-  limits to watch; everything else is optional and removable.
+ limits to watch; everything else is optional and removable.
 - **Hard caps, not surprise bills:** Pages/Workers/D1 free tiers stop at
-  their limits instead of charging. (Still set the guardrails in §8.)
+ their limits instead of charging. (Still set the guardrails in §8.)
 - **Portable:** a single HTML file + a thin API can move hosts in an
-  afternoon; no lock-in at demo stage.
+ afternoon; no lock-in at demo stage.
 
 Alternatives kept on the table: Supabase instead of D1+Access if we want
 Postgres/auth quickly for the synthetic demo; Netlify if Cloudflare signup
@@ -190,48 +190,48 @@ product home; Vercel only on a paid/commercial-appropriate plan.
 ## 6. Demo input safety (already in the product, keep it everywhere)
 
 - Synthetic presets are the primary path; free-text input is labelled
-  "synthetic text only — do not paste real patient information".
+ "synthetic text only — do not paste real patient information".
 - PII-pattern scan (SSN, phone, email, MRN-like numbers) blocks
-  triage/export and explains why — mirroring `src/pacopilot/validation.py`.
+ triage/export and explains why — mirroring `src/pacopilot/validation.py`.
 - Approval gate: named reviewer + timestamp + complete checklist before any
-  "export"; audit-mock entries record every action. No auto-submit, ever.
+ "export"; audit-mock entries record every action. No auto-submit, ever.
 - The words "Synthetic demo — no PHI" appear in the hero, on the demo
-  panels, and in the footer of `docs/overview.html`.
+ panels, and in the footer of `docs/overview.html`.
 
 ---
 
 ## 7. Auth & audit (Stage B vs Stage C)
 
 - **Stage B:** no login needed for the public demo. If we add saved cases or
-  an admin view, use the host's free auth (Cloudflare Access or Supabase
-  Auth) with demo accounts only. The audit log in the demo is a **mock**
-  (browser-side hash chain) that demonstrates the concept; it is not a
-  compliance record and is labelled as such.
+ an admin view, use the host's free auth (Cloudflare Access or Supabase
+ Auth) with demo accounts only. The audit log in the demo is a **mock**
+ (browser-side hash chain) that demonstrates the concept; it is not a
+ compliance record and is labelled as such.
 - **Stage C:** real identity (SSO/MFA), role-based access (front desk /
-  nurse / reviewer / admin), server-side append-only audit with retention,
-  and break-glass procedures — designed in [06](06-production-readiness.md)
-  and [07](07-security-and-compliance.md), funded as part of the gate.
+ nurse / reviewer / admin), server-side append-only audit with retention,
+ and break-glass procedures — designed in 06
+ and 07, funded as part of the gate.
 
 ---
 
 ## 8. $0 guardrails (so "free" stays free)
 
 1. **No card on file where avoidable;** if a provider requires one, Divya
-   decides explicitly and we set billing alerts at $1 before anything else.
+ decides explicitly and we set billing alerts at $1 before anything else.
 2. **Hard-cap services only** for anything usage-based (Pages/Workers/D1
-   free tiers stop; avoid open-ended pay-as-you-go toggles).
+ free tiers stop; avoid open-ended pay-as-you-go toggles).
 3. **Usage check ritual:** monthly 5-minute look at Cloudflare / Sentry /
-   PostHog / Resend usage vs. free limits; log it in
-   [10 Decisions](10-decisions.md). **** demo traffic should sit
-   under 10% of every limit; anything above that gets investigated, not
-   auto-upgraded.
+ PostHog / Resend usage vs. free limits; log it in
+ 10 Decisions. **** demo traffic should sit
+ under 10% of every limit; anything above that gets investigated, not
+ auto-upgraded.
 4. **Rate-limit our own API** (per-IP caps on Functions) so a bot cannot
-   burn the 100k/day allowance or the Groq quota.
+ burn the 100k/day allowance or the Groq quota.
 5. **No paid add-ons, domains, or plans** without Divya's approval; a custom
-   domain is the one likely early purchase (~annual registration) and is a
-   deliberate decision, not a checkout upsell.
+ domain is the one likely early purchase (~annual registration) and is a
+ deliberate decision, not a checkout upsell.
 6. **Kill switch:** know how to unpublish the Pages site and revoke API keys
-   in under 5 minutes; write the steps down at setup time.
+ in under 5 minutes; write the steps down at setup time.
 
 ---
 
@@ -254,26 +254,26 @@ Ordered; each step needs Divya's go-ahead in the session. Times are
 **[Estimates]** for planning, not commitments.
 
 1. **Decide** (15 min): approve Cloudflare as Stage B home, or pick an
-   alternative from §2; decide custom domain now vs. `*.pages.dev` first.
+ alternative from §2; decide custom domain now vs. `*.pages.dev` first.
 2. **Accounts** (20 min): create Cloudflare account with the project email;
-   enable MFA; confirm no card / billing alert if a card is required.
+ enable MFA; confirm no card / billing alert if a card is required.
 3. **Publish the demo** (20 min): deploy `docs/overview.html` to Cloudflare
-   Pages (direct upload or Git integration — decide repo visibility first;
-   the repo is private, so direct upload or a deploy-only public mirror).
-   Verify: page loads, demo works, "Synthetic — no PHI" labels visible,
-   mobile layout OK.
+ Pages (direct upload or Git integration — decide repo visibility first;
+ the repo is private, so direct upload or a deploy-only public mirror).
+ Verify: page loads, demo works, "Synthetic — no PHI" labels visible,
+ mobile layout OK.
 4. **Guardrails** (15 min): usage alerts where available, API rate limits if
-   Functions are enabled, kill-switch steps written into
-   [10 Decisions](10-decisions.md).
+ Functions are enabled, kill-switch steps written into
+ 10 Decisions.
 5. **Optional, only if wanted** (30–60 min): waitlist form → D1 + Resend;
-   Sentry + PostHog with the scrubbing rules in §2.5; Groq key server-side
-   with mock fallback. Each is separable — none blocks the demo.
+ Sentry + PostHog with the scrubbing rules in §2.5; Groq key server-side
+ with mock fallback. Each is separable — none blocks the demo.
 6. **Record** (10 min): log decisions, account names (never passwords/keys),
-   URLs, and re-check dates for §2 limits in [10 Decisions](10-decisions.md)
-   and the CHANGELOG.
+ URLs, and re-check dates for §2 limits in 10 Decisions
+ and the CHANGELOG.
 7. **Share deliberately**: demo link goes to named people first (interview
-   targets from [03](03-user-personas-and-interview-guide.md)), with the
-   synthetic-data framing, before any public posting.
+ targets from 03), with the
+ synthetic-data framing, before any public posting.
 
 Explicitly **not** on Monday: real clinic data, PHI of any kind, paid plans,
 auto-submit of anything, employer systems, or publishing claims we cannot

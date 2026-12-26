@@ -20,17 +20,17 @@ Shared: human approval gate, audit log, golden evals.
 
 ```mermaid
 flowchart LR
-  U[User] --> CF[Cloudflare Pages]
-  CF --> FN[Pages Functions]
-  FN --> EN[Triage / packet engine]
-  EN --> HA[Human approval]
-  FN --> DB[(Supabase)]
-  FN --> PH[PostHog alerts]
+ U[User] --> CF[Cloudflare Pages]
+ CF --> FN[Pages Functions]
+ FN --> EN[Triage / packet engine]
+ EN --> HA[Human approval]
+ FN --> DB[(Supabase)]
+ FN --> PH[PostHog alerts]
 ```
 Data: Supabase Postgres. Observability: structured logs, PostHog alerts, evals, health checks.
 Delivery: GitHub → Cloudflare Pages (output: `site`, Functions: `functions/`).
 
-Details: [Technical upgrades](docs/technical-upgrades.md) · [Architecture](docs/05-architecture.md)
+Details: Technical upgrades · Architecture
 
 ## What runs today (no installs, no key, $0)
 
@@ -56,18 +56,18 @@ python3 scripts/run_evals.py
 
 ## Documents (in this repo only)
 
-1. [Business case](docs/01-business-case.md)
-2. [User problems and solutions](docs/02-user-problems-and-solutions.md)
-3. [Personas and interview guide](docs/03-user-personas-and-interview-guide.md)
-4. [Product requirements](docs/04-product-requirements.md)
-5. [Architecture](docs/05-architecture.md)
-6. [Production readiness](docs/06-production-readiness.md)
-7. [Security and compliance](docs/07-security-and-compliance.md)
-8. [Evaluation plan](docs/08-evaluation-plan.md)
-9. [Demo script](docs/09-demo-script.md)
-10. [Decisions](docs/10-decisions.md)
+1. Business case
+2. User problems and solutions
+3. Personas and interview guide
+4. Product requirements
+5. Architecture
+6. Production readiness
+7. Security and compliance
+8. Evaluation plan
+9. Demo script
+10. Decisions
 
-See also [SKILLS.md](SKILLS.md), [SECURITY.md](SECURITY.md), [CHANGELOG.md](CHANGELOG.md).
+See also SKILLS.md, SECURITY.md, CHANGELOG.md.
 
 ## Stack decision
 
@@ -98,7 +98,7 @@ See [LICENSE](LICENSE).
 
 ## Security
 
-See [SECURITY.md](SECURITY.md).
+See SECURITY.md.
 
 ## Links
 

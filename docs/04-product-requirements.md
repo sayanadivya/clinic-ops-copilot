@@ -1,7 +1,7 @@
 # 04 — Product Requirements
 
 
-**Status:** MVP requirements, 2026-12-24. Synthetic data only — no PHI, no employer IP, no auto-submit, ever. Problem evidence: [02](02-user-problems-and-solutions.md). Users: [03](03-user-personas-and-interview-guide.md).
+**Status:** MVP requirements, 2026-12-24. Synthetic data only — no PHI, no employer IP, no auto-submit, ever. Problem evidence: 02. Users: 03.
 
 ## 1. Scope
 
@@ -24,7 +24,7 @@
 - **Extract** fields (service, codes, dates, payer, reason) with a citation to the source line for every field; missing = flagged, never invented.
 - **Checklist:** completeness check flags missing documents before submission.
 - **Draft** packet / appeal letter for human approve/edit; export only after approval. **No auto-submit.**
-- **Acceptance:** extraction precision/recall + citation accuracy on golden evals ([08](08-evaluation-plan.md)); export blocked without named reviewer, timestamp, and complete packet.
+- **Acceptance:** extraction precision/recall + citation accuracy on golden evals (08); export blocked without named reviewer, timestamp, and complete packet.
 
 ## 4. Shared safety system (both modules)
 

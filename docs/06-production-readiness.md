@@ -8,7 +8,7 @@ Auth, rate limits, logging, backup/rollback, alerts, eval regression gate, shado
 - [ ] Auth + role-based access (reviewer identity on every approval)
 - [ ] Rate limits, structured logging, alerts
 - [ ] Backup / rollback tested
-- [ ] Eval regression gate in CI ([08](08-evaluation-plan.md))
+- [ ] Eval regression gate in CI (08)
 - [ ] Shadow rollout: copilot drafts compared with what staff actually sent, before live use
 - [ ] HIPAA review, BAA, encryption at rest/in transit, retention policy — required before any real PHI; out of MVP scope
 - [ ] Incident path for a missed urgent message or wrong extracted field

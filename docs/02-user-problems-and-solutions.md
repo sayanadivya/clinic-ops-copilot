@@ -7,7 +7,7 @@
 Small clinics (roughly 5–50 providers) run on a shared inbox, a fax machine, and a few overloaded staff. Two workflows eat the day:
 
 ### Problem A — Clinic inbox chaos
-Patient messages, refill requests, billing questions, scheduling, lab questions, and urgent symptoms all land in one queue. Staff read everything in arrival order, guess priority, retype replies, and route by memory. Urgent messages can sit behind routine ones. **[Estimate: workflow description from typical small-clinic ops; validate in discovery interviews — see [03](03-user-personas-and-interview-guide.md).]**
+Patient messages, refill requests, billing questions, scheduling, lab questions, and urgent symptoms all land in one queue. Staff read everything in arrival order, guess priority, retype replies, and route by memory. Urgent messages can sit behind routine ones. **(03-user-personas-and-interview-guide.md).]**
 
 ### Problem B — Prior authorization + claim denials
 Before many services, staff must prove to the payer that care is covered: gather notes, codes, dates, policy criteria, fax a packet, track status, and appeal denials with more documents. It is repetitive, deadline-driven, and error-prone — one missing document restarts the clock.
@@ -20,14 +20,14 @@ Before many services, staff must prove to the payer that care is covered: gather
 **Problem statements (testable):**
 1. "Our inbox has no priority — urgent and routine wait in the same line, and replies are written from scratch every time."
 2. "Prior-auth packets take hours of hunting documents; missing items are found late, after denial."
-3. "Denials pile up because rework is manual; some are never resubmitted." **[Estimate: validate frequency in interviews.]**
-4. "We cannot hire our way out — dedicated prior-auth staff is already a fixed cost." [Fact: 40% employ dedicated staff, S-PA1]
+3. "Denials pile up because rework is manual; some are never resubmitted." ****
+4. "We cannot hire our way out — dedicated prior-auth staff is already a fixed cost." 
 
 ---
 
 ## 2. Current workflow (before)
 
-**Inbox:** Message arrives → sits in shared queue in arrival order → whoever is free opens it → reads, decides type/priority from memory → types reply or forwards → no record of why. Urgent waits behind routine. **[Estimate: typical flow, validate.]**
+**Inbox:** Message arrives → sits in shared queue in arrival order → whoever is free opens it → reads, decides type/priority from memory → types reply or forwards → no record of why. Urgent waits behind routine. ****
 
 **Prior-auth / denial:** Order or denial letter arrives (often fax) → staff hunt chart for notes/codes/dates → check payer criteria manually → assemble packet → fax/portal submit → track in spreadsheet → denial → repeat with appeal letter written from scratch. Missing document discovered only after payer responds.
 
@@ -37,7 +37,7 @@ Before many services, staff must prove to the payer that care is covered: gather
 
 ## 3. The product: how it resolves each problem
 
-**Clinic Ops Copilot = two modules, one shared safety system** [Decision: Divya combined both, 2026-12-24].
+**Clinic Ops Copilot = two modules, one shared safety system** 
 
 ### Module 1 — Inbox triage
 Synthetic message in → classify (urgent / billing / scheduling / general) → priority + routing (urgent → nurse queue) → draft reply → **human approves/edits** → send + audit log.

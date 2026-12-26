@@ -9,7 +9,7 @@
 | **Front-desk / inbox coordinator** (primary user, Module 1) | Shared inbox + phones + scheduling | No priority, copy-paste replies, routing errors | Queue sorted urgent-first, draft reply ready to approve |
 | **Nurse / MA** (escalation user) | Clinical questions mixed with admin | Urgent symptoms buried in admin noise | Urgent items escalated immediately with context |
 | **Practice manager / owner** (buyer) | Staffing, denials, patient complaints | Labor cost, delayed care, lost revenue | Hours saved, denial rate down, audit trail |
-| **Patient** (beneficiary, not user) | Waits for approval / reply | Delays, abandonment [Fact: 79%, S-PA1] | Faster answers, fewer dead ends |
+| **Patient** (beneficiary, not user) | Waits for approval / reply | Delays, abandonment | Faster answers, fewer dead ends |
 
 ---
 
@@ -19,7 +19,7 @@ User: prior-auth specialist/biller, 5-50 provider clinic. Pain: 40 auths/week, 1
 
 ## 3. FDE discovery: interview script for clinic users
 
-Goal: validate problems before building more. Talk to prior-auth specialists, front-desk staff, practice managers. No PHI in interviews; ask about workflow, not patients. **[Estimate: 30 min each, 5–8 interviews to see patterns.]**
+Goal: validate problems before building more. Talk to prior-auth specialists, front-desk staff, practice managers. No PHI in interviews; ask about workflow, not patients. ****
 
 **Opening (2 min):** "I'm building a portfolio tool for small-clinic paperwork. I'm not selling anything. I want to understand your actual day. No patient details, please — just workflow."
 

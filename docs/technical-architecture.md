@@ -9,13 +9,13 @@
 > approval before any export/send; **no auto-submit, ever**; audit is
 > hash-only (payloads are hashed, never stored in the audit log).
 >
-> Related: [05 Architecture](05-architecture.md) (short version) ·
-> [Free stack & deployment plan](free-stack-and-deployment-plan.md) (the
+> Related: 05 Architecture (short version) ·
+> Free stack & deployment plan (the
 > **only** source for free-tier limits/costs cited here) ·
-> [06 Production readiness](06-production-readiness.md) ·
-> [07 Security & compliance](07-security-and-compliance.md) ·
-> [08 Evaluation plan](08-evaluation-plan.md) ·
-> [10 Decisions](10-decisions.md) · [SECURITY.md](../SECURITY.md) ·
+> 06 Production readiness ·
+> 07 Security & compliance ·
+> 08 Evaluation plan ·
+> 10 Decisions · SECURITY.md ·
 > [Overview / demo](overview.html)
 
 
@@ -47,11 +47,11 @@ signed up for, or connected (README "Status").
 **[FACT]** Two modules, one shared safety system (README, doc 04):
 
 1. **Clinic inbox triage** — classify urgent / billing / scheduling /
-   general, prioritize, route (urgent → nurse queue), draft reply for human
-   approve/edit. Nothing sends without a named reviewer + timestamp.
+ general, prioritize, route (urgent → nurse queue), draft reply for human
+ approve/edit. Nothing sends without a named reviewer + timestamp.
 2. **Prior-auth / denial packet** — synthetic denial/prior-auth text →
-   cited extraction → completeness checklist → draft packet letter →
-   **human approve/edit gate** → export packet + audit log. No auto-submit.
+ cited extraction → completeness checklist → draft packet letter →
+ **human approve/edit gate** → export packet + audit log. No auto-submit.
 
 Shared: validation flags (PII patterns, prompt injection, missing synthetic
 label), human approval gate, SHA-256 hash-only audit, golden evals.
@@ -62,19 +62,19 @@ voice, billing-code assignment decisions.
 Architectural consequences **[RECOMMENDATION]**:
 
 - The **approval gate and validation flags are core domain logic**, not UI
-  decoration. Every transport (CLI demo, browser demo, future API) must go
-  through them; there is no code path from input to export/send that skips
-  them. This is already true in the Python core **[FACT]** and is a contract
-  requirement for the Stage B API (§6).
+ decoration. Every transport (CLI demo, browser demo, future API) must go
+ through them; there is no code path from input to export/send that skips
+ them. This is already true in the Python core **[FACT]** and is a contract
+ requirement for the Stage B API (§6).
 - **Citations are data, not prose.** Every extracted field carries
-  `value + citation`; missing is `null` + flagged, never invented
-  **[FACT]** in `extraction.py`. Any LLM extractor must return the same
-  shape and pass the same citation checks (§9, doc 08).
+ `value + citation`; missing is `null` + flagged, never invented
+ **[FACT]** in `extraction.py`. Any LLM extractor must return the same
+ shape and pass the same citation checks (§9, doc 08).
 - **Synthetic-only is enforced in code, not just labelled.** Missing
-  synthetic label and PII patterns produce flags that block approval
-  **[FACT]** in `validation.py` / `approval.py`. The Stage B API adds a
-  server-side synthetic-only guard (§6.5) because browser checks alone are
-  bypassable.
+ synthetic label and PII patterns produce flags that block approval
+ **[FACT]** in `validation.py` / `approval.py`. The Stage B API adds a
+ server-side synthetic-only guard (§6.5) because browser checks alone are
+ bypassable.
 
 ---
 
@@ -102,24 +102,24 @@ Architectural consequences **[RECOMMENDATION]**:
 
 ```mermaid
 flowchart LR
-    IN["Synthetic text in<br/>(examples/, golden cases,<br/>browser demo presets)"]
-    VAL["validation.flags()<br/>PII / injection /<br/>synthetic-label"]
-    TRI["triage.triage()<br/>category · priority ·<br/>route · draft reply"]
-    EXT["extraction.extract()<br/>value + line citation<br/>per field"]
-    CHK["checklist.checklist()<br/>missing fields/docs<br/>complete? score"]
-    DRF["pipeline draft letter<br/>MISSING, never invented"]
-    GATE{"approval.approve()<br/>named reviewer + timestamp<br/>+ no flags + complete?"}
-    EXP["export_packet()<br/>packet + checklist<br/>+ approval"]
-    AUD["audit.audit_entry()<br/>SHA-256 of payload<br/>payload never stored"]
-    BLOCK["Blocked: ValueError<br/>nothing exports/sends"]
+ IN["Synthetic text in<br/>(examples/, golden cases,<br/>browser demo presets)"]
+ VAL["validation.flags()<br/>PII / injection /<br/>synthetic-label"]
+ TRI["triage.triage()<br/>category · priority ·<br/>route · draft reply"]
+ EXT["extraction.extract()<br/>value + line citation<br/>per field"]
+ CHK["checklist.checklist()<br/>missing fields/docs<br/>complete? score"]
+ DRF["pipeline draft letter<br/>MISSING, never invented"]
+ GATE{"approval.approve()<br/>named reviewer + timestamp<br/>+ no flags + complete?"}
+ EXP["export_packet()<br/>packet + checklist<br/>+ approval"]
+ AUD["audit.audit_entry()<br/>SHA-256 of payload<br/>payload never stored"]
+ BLOCK["Blocked: ValueError<br/>nothing exports/sends"]
 
-    IN --> VAL
-    VAL --> TRI
-    VAL --> EXT --> CHK --> DRF --> GATE
-    GATE -- yes --> EXP
-    GATE -- no --> BLOCK
-    EXP --> AUD
-    BLOCK --> AUD
+ IN --> VAL
+ VAL --> TRI
+ VAL --> EXT --> CHK --> DRF --> GATE
+ GATE -- yes --> EXP
+ GATE -- no --> BLOCK
+ EXP --> AUD
+ BLOCK --> AUD
 ```
 
 **[FACT]** There is no server, database, account, or network call in Stage
@@ -169,28 +169,28 @@ agreement + budget, in that order.
 
 ```mermaid
 flowchart TB
-    subgraph A["Stage A — local (FACT, today)"]
-        A1["Python stdlib core<br/>src/pacopilot"] --> A2["14 tests · golden evals<br/>scripts/demo.py"]
-        A3["docs/overview.html<br/>browser-only demo"]
-    end
-    subgraph B["Stage B — public synthetic demo (RECOMMENDATION)"]
-        B1["Cloudflare Pages<br/>static landing + demo"]
-        B2["Pages Functions (TS)<br/>thin /api/v1 — §6"]
-        B3["Cloudflare D1<br/>synthetic cases · audit chain<br/>waitlist — §5"]
-        B4["Mock/rules engine<br/>default + fallback"]
-        B5["Groq (optional)<br/>synthetic only, server key"]
-        B1 --> B2 --> B3
-        B2 --> B4
-        B2 -. optional .-> B5
-        B5 -. rate-limited / error .-> B4
-    end
-    subgraph C["Stage C — real clinic pilot (GATED)"]
-        C1["HIPAA/BAA gate<br/>free-stack §3"]
-        C2["Paid HIPAA-eligible stack<br/>SSO/MFA · RBAC · retention<br/>designed only after gate"]
-        C1 --> C2
-    end
-    A -- "Divya approves<br/>accounts + publishing" --> B
-    B -- "BAA + security review<br/>+ clinic agreement + budget" --> C
+ subgraph A["Stage A — local (FACT, today)"]
+ A1["Python stdlib core<br/>src/pacopilot"] --> A2["14 tests · golden evals<br/>scripts/demo.py"]
+ A3["docs/overview.html<br/>browser-only demo"]
+ end
+ subgraph B["Stage B — public synthetic demo (RECOMMENDATION)"]
+ B1["Cloudflare Pages<br/>static landing + demo"]
+ B2["Pages Functions (TS)<br/>thin /api/v1 — §6"]
+ B3["Cloudflare D1<br/>synthetic cases · audit chain<br/>waitlist — §5"]
+ B4["Mock/rules engine<br/>default + fallback"]
+ B5["Groq (optional)<br/>synthetic only, server key"]
+ B1 --> B2 --> B3
+ B2 --> B4
+ B2 -. optional .-> B5
+ B5 -. rate-limited / error .-> B4
+ end
+ subgraph C["Stage C — real clinic pilot (GATED)"]
+ C1["HIPAA/BAA gate<br/>free-stack §3"]
+ C2["Paid HIPAA-eligible stack<br/>SSO/MFA · RBAC · retention<br/>designed only after gate"]
+ C1 --> C2
+ end
+ A -- "Divya approves<br/>accounts + publishing" --> B
+ B -- "BAA + security review<br/>+ clinic agreement + budget" --> C
 ```
 
 ---
@@ -215,36 +215,36 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    subgraph Browser["Visitor browser (untrusted input)"]
-        UI["Demo UI<br/>presets + labelled<br/>synthetic free-text"]
-        CVAL["Client PII-pattern<br/>block (mirror)"]
-        UI --> CVAL
-    end
-    subgraph Edge["Cloudflare edge (Stage B, synthetic only)"]
-        API["Pages Functions /api/v1<br/>synthetic-only guard §6.5<br/>rate limit · idempotency"]
-        RULES["Rules engine (mock)<br/>triage · extract · checklist<br/>approval gate"]
-        AUDW["Audit writer<br/>hash-only, hash-chained"]
-        API --> RULES
-        API --> AUDW
-    end
-    subgraph Store["D1 (synthetic only)"]
-        DB[("synthetic_cases · triage_results<br/>extractions · checklists<br/>approvals · audit_events<br/>waitlist · idempotency_keys")]
-    end
-    subgraph Third["Third parties (scrubbed, optional)"]
-        GROQ["Groq<br/>synthetic prompts only"]
-        SENT["Sentry<br/>error type + stack"]
-        PH["PostHog<br/>event counts only"]
-        RES["Resend<br/>waitlist email only"]
-    end
-    CVAL -- "HTTPS, synthetic_ack<br/>Idempotency-Key" --> API
-    API --> DB
-    AUDW --> DB
-    API -. "optional, synthetic only<br/>key server-side" .-> GROQ
-    GROQ -. "timeout / 429 → mock" .-> RULES
-    API -. "scrubbed" .-> SENT
-    UI -. "counts only" .-> PH
-    API -. "fixed template" .-> RES
-    API -- "422 SYNTHETIC_ONLY_VIOLATION<br/>text not stored, not logged" --> UI
+ subgraph Browser["Visitor browser (untrusted input)"]
+ UI["Demo UI<br/>presets + labelled<br/>synthetic free-text"]
+ CVAL["Client PII-pattern<br/>block (mirror)"]
+ UI --> CVAL
+ end
+ subgraph Edge["Cloudflare edge (Stage B, synthetic only)"]
+ API["Pages Functions /api/v1<br/>synthetic-only guard §6.5<br/>rate limit · idempotency"]
+ RULES["Rules engine (mock)<br/>triage · extract · checklist<br/>approval gate"]
+ AUDW["Audit writer<br/>hash-only, hash-chained"]
+ API --> RULES
+ API --> AUDW
+ end
+ subgraph Store["D1 (synthetic only)"]
+ DB[("synthetic_cases · triage_results<br/>extractions · checklists<br/>approvals · audit_events<br/>waitlist · idempotency_keys")]
+ end
+ subgraph Third["Third parties (scrubbed, optional)"]
+ GROQ["Groq<br/>synthetic prompts only"]
+ SENT["Sentry<br/>error type + stack"]
+ PH["PostHog<br/>event counts only"]
+ RES["Resend<br/>waitlist email only"]
+ end
+ CVAL -- "HTTPS, synthetic_ack<br/>Idempotency-Key" --> API
+ API --> DB
+ AUDW --> DB
+ API -. "optional, synthetic only<br/>key server-side" .-> GROQ
+ GROQ -. "timeout / 429 → mock" .-> RULES
+ API -. "scrubbed" .-> SENT
+ UI -. "counts only" .-> PH
+ API -. "fixed template" .-> RES
+ API -- "422 SYNTHETIC_ONLY_VIOLATION<br/>text not stored, not logged" --> UI
 ```
 
 Data rules **[FACT, free-stack §5]** carried into this design unchanged:
@@ -259,58 +259,58 @@ only, never browser code or git.
 
 ```mermaid
 sequenceDiagram
-    actor V as Visitor (demo reviewer)
-    participant UI as Browser demo
-    participant API as Pages Functions /api/v1
-    participant R as Rules engine / Groq adapter
-    participant DB as D1
-    V->>UI: Pick synthetic preset (or labelled synthetic text)
-    UI->>UI: Client PII-pattern check
-    UI->>API: POST /prior-auth/cases (synthetic_ack, Idempotency-Key)
-    API->>API: Synthetic-only guard + flags() (§6.5)
-    alt PII pattern / injection / missing label
-        API-->>UI: 422 SYNTHETIC_ONLY_VIOLATION (text not stored/logged)
-    else clean synthetic
-        API->>R: extract (citations) + checklist + draft
-        R-->>API: fields+citations, missing items, draft
-        API->>DB: insert case, extractions, checklist, audit event (hash chain)
-        API-->>UI: 201 case (status draft, complete?, score)
-        V->>UI: Review, edit draft, attach checklist docs (demo toggles)
-        UI->>API: POST /prior-auth/cases/{id}/approve (reviewer, decision)
-        API->>API: Gate: reviewer + timestamp + no flags + complete
-        alt gate fails
-            API-->>UI: 409 APPROVAL_BLOCKED (reasons, no echo of text)
-        else gate passes
-            API->>DB: insert approval + audit event
-            UI->>API: POST /prior-auth/cases/{id}/export
-            API->>DB: audit event (export)
-            API-->>UI: 200 synthetic packet (labelled SYNTHETIC)
-        end
-    end
-    Note over API,DB: No auto-submit path exists.<br/>Export is a download for the human reviewer.
+ actor V as Visitor (demo reviewer)
+ participant UI as Browser demo
+ participant API as Pages Functions /api/v1
+ participant R as Rules engine / Groq adapter
+ participant DB as D1
+ V->>UI: Pick synthetic preset (or labelled synthetic text)
+ UI->>UI: Client PII-pattern check
+ UI->>API: POST /prior-auth/cases (synthetic_ack, Idempotency-Key)
+ API->>API: Synthetic-only guard + flags() (§6.5)
+ alt PII pattern / injection / missing label
+ API-->>UI: 422 SYNTHETIC_ONLY_VIOLATION (text not stored/logged)
+ else clean synthetic
+ API->>R: extract (citations) + checklist + draft
+ R-->>API: fields+citations, missing items, draft
+ API->>DB: insert case, extractions, checklist, audit event (hash chain)
+ API-->>UI: 201 case (status draft, complete?, score)
+ V->>UI: Review, edit draft, attach checklist docs (demo toggles)
+ UI->>API: POST /prior-auth/cases/{id}/approve (reviewer, decision)
+ API->>API: Gate: reviewer + timestamp + no flags + complete
+ alt gate fails
+ API-->>UI: 409 APPROVAL_BLOCKED (reasons, no echo of text)
+ else gate passes
+ API->>DB: insert approval + audit event
+ UI->>API: POST /prior-auth/cases/{id}/export
+ API->>DB: audit event (export)
+ API-->>UI: 200 synthetic packet (labelled SYNTHETIC)
+ end
+ end
+ Note over API,DB: No auto-submit path exists.<br/>Export is a download for the human reviewer.
 ```
 
 ### 4.4 Sequence — inbox triage (Stage B)
 
 ```mermaid
 sequenceDiagram
-    actor V as Visitor
-    participant UI as Browser demo
-    participant API as Pages Functions /api/v1
-    participant R as Rules engine
-    participant DB as D1
-    V->>UI: Synthetic inbox message (preset first)
-    UI->>API: POST /triage (synthetic_ack, Idempotency-Key)
-    API->>API: Synthetic-only guard + flags()
-    alt flagged
-        API-->>UI: 422 SYNTHETIC_ONLY_VIOLATION
-    else clean
-        API->>R: triage()
-        R-->>API: category, priority, route_to, draft_reply
-        API->>DB: insert case + triage result + audit event
-        API-->>UI: 201 (urgent → nurse_queue, P0)
-        Note over UI: Draft is for human approve/edit.<br/>Nothing is sent by the system.
-    end
+ actor V as Visitor
+ participant UI as Browser demo
+ participant API as Pages Functions /api/v1
+ participant R as Rules engine
+ participant DB as D1
+ V->>UI: Synthetic inbox message (preset first)
+ UI->>API: POST /triage (synthetic_ack, Idempotency-Key)
+ API->>API: Synthetic-only guard + flags()
+ alt flagged
+ API-->>UI: 422 SYNTHETIC_ONLY_VIOLATION
+ else clean
+ API->>R: triage()
+ R-->>API: category, priority, route_to, draft_reply
+ API->>DB: insert case + triage result + audit event
+ API-->>UI: 201 (urgent → nurse_queue, P0)
+ Note over UI: Draft is for human approve/edit.<br/>Nothing is sent by the system.
+ end
 ```
 
 ---
@@ -337,128 +337,128 @@ In-memory dicts, mirrored loosely by `schemas/*.schema.json`:
 SQLite-shaped SQL for Cloudflare D1. Design rules:
 
 - **Synthetic-only is a schema property**, not a comment: every case row
-  carries `synthetic_label = 1` (CHECK-enforced) and a `source_kind`; there
-  are deliberately **no columns for patient name, DOB, MRN, or real member
-  ID** — `member_id` accepts only the `SYN-…` shape the extractor already
-  enforces **[FACT]**.
+ carries `synthetic_label = 1` (CHECK-enforced) and a `source_kind`; there
+ are deliberately **no columns for patient name, DOB, MRN, or real member
+ ID** — `member_id` accepts only the `SYN-…` shape the extractor already
+ enforces **[FACT]**.
 - **Audit stores hashes, never payloads** (extends `audit.py` **[FACT]**),
-  chained with `prev_hash` (closes limitation L3 at Stage B).
+ chained with `prev_hash` (closes limitation L3 at Stage B).
 - Visitor free-text is stored **only** for approved saved-synthetic-case
-  features, only after the §6.5 guard passes, with a retention TTL (§5.3).
-  The default demo stores nothing (browser-only) — D1 is added for a named
-  need (D3).
+ features, only after the §6.5 guard passes, with a retention TTL (§5.3).
+ The default demo stores nothing (browser-only) — D1 is added for a named
+ need (D3).
 - IDs are opaque UUIDs; timestamps are UTC ISO-8601 text; JSON columns are
-  validated by the API before insert (D1/SQLite has no JSON schema).
+ validated by the API before insert (D1/SQLite has no JSON schema).
 
 ```sql
 -- Clinic Ops Copilot — Stage B (synthetic demo) D1 schema. PROPOSED, not applied.
 -- No PHI columns exist by design. Applying this requires Divya's approval (D3).
 
 CREATE TABLE synthetic_cases (
-  id              TEXT PRIMARY KEY,               -- UUID, opaque
-  kind            TEXT NOT NULL CHECK (kind IN ('triage','prior_auth')),
-  source_kind     TEXT NOT NULL CHECK (source_kind IN ('preset','visitor_synthetic')),
-  synthetic_label INTEGER NOT NULL DEFAULT 1 CHECK (synthetic_label = 1),
-  input_text      TEXT,                           -- labelled synthetic text only; NULL for preset-only flows that need no storage
-  input_sha256    TEXT NOT NULL,                  -- hash of canonical input, for audit correlation
-  status          TEXT NOT NULL DEFAULT 'draft'
-                  CHECK (status IN ('draft','approved','rejected','exported','expired')),
-  flags_json      TEXT NOT NULL DEFAULT '[]',     -- validation flags at intake; non-empty blocks approval
-  created_at      TEXT NOT NULL,                  -- UTC ISO-8601
-  expires_at      TEXT NOT NULL                   -- retention TTL (§5.3); purge job deletes past this
+ id TEXT PRIMARY KEY, -- UUID, opaque
+ kind TEXT NOT NULL CHECK (kind IN ('triage','prior_auth')),
+ source_kind TEXT NOT NULL CHECK (source_kind IN ('preset','visitor_synthetic')),
+ synthetic_label INTEGER NOT NULL DEFAULT 1 CHECK (synthetic_label = 1),
+ input_text TEXT, -- labelled synthetic text only; NULL for preset-only flows that need no storage
+ input_sha256 TEXT NOT NULL, -- hash of canonical input, for audit correlation
+ status TEXT NOT NULL DEFAULT 'draft'
+ CHECK (status IN ('draft','approved','rejected','exported','expired')),
+ flags_json TEXT NOT NULL DEFAULT '[]', -- validation flags at intake; non-empty blocks approval
+ created_at TEXT NOT NULL, -- UTC ISO-8601
+ expires_at TEXT NOT NULL -- retention TTL (§5.3); purge job deletes past this
 );
 CREATE INDEX idx_cases_status_created ON synthetic_cases (status, created_at);
 CREATE INDEX idx_cases_expires ON synthetic_cases (expires_at);
 
 CREATE TABLE triage_results (
-  id          TEXT PRIMARY KEY,
-  case_id     TEXT NOT NULL REFERENCES synthetic_cases(id) ON DELETE CASCADE,
-  category    TEXT NOT NULL CHECK (category IN
-              ('urgent_clinical','billing_priorauth','scheduling','general')),
-  priority    TEXT NOT NULL CHECK (priority IN ('P0','P2','P3')),
-  route_to    TEXT NOT NULL CHECK (route_to IN ('nurse_queue','front_desk')),
-  draft_reply TEXT NOT NULL,                      -- template draft; must not echo visitor input (L1 fix)
-  engine      TEXT NOT NULL CHECK (engine IN ('mock','groq')),
-  prompt_version TEXT,                            -- e.g. 'triage-v1'; NULL for pure rules
-  created_at  TEXT NOT NULL
+ id TEXT PRIMARY KEY,
+ case_id TEXT NOT NULL REFERENCES synthetic_cases(id) ON DELETE CASCADE,
+ category TEXT NOT NULL CHECK (category IN
+ ('urgent_clinical','billing_priorauth','scheduling','general')),
+ priority TEXT NOT NULL CHECK (priority IN ('P0','P2','P3')),
+ route_to TEXT NOT NULL CHECK (route_to IN ('nurse_queue','front_desk')),
+ draft_reply TEXT NOT NULL, -- template draft; must not echo visitor input (L1 fix)
+ engine TEXT NOT NULL CHECK (engine IN ('mock','groq')),
+ prompt_version TEXT, -- e.g. 'triage-v1'; NULL for pure rules
+ created_at TEXT NOT NULL
 );
 CREATE INDEX idx_triage_case ON triage_results (case_id);
 
 CREATE TABLE extractions (
-  id            TEXT PRIMARY KEY,
-  case_id       TEXT NOT NULL REFERENCES synthetic_cases(id) ON DELETE CASCADE,
-  field_name    TEXT NOT NULL CHECK (field_name IN
-                ('payer','service','cpt','icd10','denial_reason','deadline','member_id')),
-  value_text    TEXT,                             -- NULL = missing, flagged, never invented
-  citation_line INTEGER,                          -- 1-based source line; NULL iff value_text IS NULL
-  citation_text TEXT,                             -- synthetic source line only
-  engine        TEXT NOT NULL CHECK (engine IN ('mock','groq')),
-  prompt_version TEXT,                            -- e.g. 'extract-v1'
-  created_at    TEXT NOT NULL,
-  CHECK ((value_text IS NULL) = (citation_line IS NULL)),
-  CHECK (field_name <> 'member_id' OR value_text IS NULL OR value_text LIKE 'SYN-%')
+ id TEXT PRIMARY KEY,
+ case_id TEXT NOT NULL REFERENCES synthetic_cases(id) ON DELETE CASCADE,
+ field_name TEXT NOT NULL CHECK (field_name IN
+ ('payer','service','cpt','icd10','denial_reason','deadline','member_id')),
+ value_text TEXT, -- NULL = missing, flagged, never invented
+ citation_line INTEGER, -- 1-based source line; NULL iff value_text IS NULL
+ citation_text TEXT, -- synthetic source line only
+ engine TEXT NOT NULL CHECK (engine IN ('mock','groq')),
+ prompt_version TEXT, -- e.g. 'extract-v1'
+ created_at TEXT NOT NULL,
+ CHECK ((value_text IS NULL) = (citation_line IS NULL)),
+ CHECK (field_name <> 'member_id' OR value_text IS NULL OR value_text LIKE 'SYN-%')
 );
 CREATE INDEX idx_extractions_case ON extractions (case_id);
 
 CREATE TABLE checklists (
-  id             TEXT PRIMARY KEY,
-  case_id        TEXT NOT NULL REFERENCES synthetic_cases(id) ON DELETE CASCADE,
-  complete       INTEGER NOT NULL CHECK (complete IN (0,1)),
-  score          INTEGER NOT NULL CHECK (score BETWEEN 0 AND 100),
-  missing_fields_json TEXT NOT NULL DEFAULT '[]',
-  missing_docs_json   TEXT NOT NULL DEFAULT '[]',
-  attached_docs_json  TEXT NOT NULL DEFAULT '[]', -- doc-type strings only, never document contents
-  created_at     TEXT NOT NULL
+ id TEXT PRIMARY KEY,
+ case_id TEXT NOT NULL REFERENCES synthetic_cases(id) ON DELETE CASCADE,
+ complete INTEGER NOT NULL CHECK (complete IN (0,1)),
+ score INTEGER NOT NULL CHECK (score BETWEEN 0 AND 100),
+ missing_fields_json TEXT NOT NULL DEFAULT '[]',
+ missing_docs_json TEXT NOT NULL DEFAULT '[]',
+ attached_docs_json TEXT NOT NULL DEFAULT '[]', -- doc-type strings only, never document contents
+ created_at TEXT NOT NULL
 );
 CREATE INDEX idx_checklists_case ON checklists (case_id);
 
 CREATE TABLE approvals (
-  id            TEXT PRIMARY KEY,
-  case_id       TEXT NOT NULL REFERENCES synthetic_cases(id) ON DELETE CASCADE,
-  reviewer      TEXT NOT NULL,                    -- demo reviewer display name; Stage C identity is a gated design (§5.4)
-  decision      TEXT NOT NULL CHECK (decision IN ('approved','rejected','changes_requested')),
-  checklist_complete INTEGER NOT NULL CHECK (checklist_complete IN (0,1)),
-  flags_clear   INTEGER NOT NULL CHECK (flags_clear IN (0,1)),
-  decided_at    TEXT NOT NULL,
-  -- The gate, in the schema: approval requires complete checklist + clear flags.
-  CHECK (decision <> 'approved' OR (checklist_complete = 1 AND flags_clear = 1))
+ id TEXT PRIMARY KEY,
+ case_id TEXT NOT NULL REFERENCES synthetic_cases(id) ON DELETE CASCADE,
+ reviewer TEXT NOT NULL, -- demo reviewer display name; Stage C identity is a gated design (§5.4)
+ decision TEXT NOT NULL CHECK (decision IN ('approved','rejected','changes_requested')),
+ checklist_complete INTEGER NOT NULL CHECK (checklist_complete IN (0,1)),
+ flags_clear INTEGER NOT NULL CHECK (flags_clear IN (0,1)),
+ decided_at TEXT NOT NULL,
+ -- The gate, in the schema: approval requires complete checklist + clear flags.
+ CHECK (decision <> 'approved' OR (checklist_complete = 1 AND flags_clear = 1))
 );
 CREATE INDEX idx_approvals_case ON approvals (case_id);
 
 CREATE TABLE audit_events (
-  seq          INTEGER PRIMARY KEY AUTOINCREMENT, -- chain order
-  id           TEXT NOT NULL UNIQUE,              -- UUID
-  case_id      TEXT REFERENCES synthetic_cases(id) ON DELETE SET NULL,
-  event_type   TEXT NOT NULL CHECK (event_type IN
-               ('case_created','triage_run','extraction_run','checklist_run',
-                'approval_decided','exported','guard_rejected','waitlist_joined',
-                'case_expired','admin_action')),
-  actor_type   TEXT NOT NULL CHECK (actor_type IN ('visitor','reviewer','system')),
-  payload_sha256 TEXT NOT NULL,                   -- hash only; payload NEVER stored
-  prev_hash    TEXT NOT NULL,                     -- entry_hash of seq-1; genesis = 64 zeros
-  entry_hash   TEXT NOT NULL UNIQUE,              -- SHA-256(prev_hash || seq || event_type || payload_sha256 || created_at)
-  created_at   TEXT NOT NULL
+ seq INTEGER PRIMARY KEY AUTOINCREMENT, -- chain order
+ id TEXT NOT NULL UNIQUE, -- UUID
+ case_id TEXT REFERENCES synthetic_cases(id) ON DELETE SET NULL,
+ event_type TEXT NOT NULL CHECK (event_type IN
+ ('case_created','triage_run','extraction_run','checklist_run',
+ 'approval_decided','exported','guard_rejected','waitlist_joined',
+ 'case_expired','admin_action')),
+ actor_type TEXT NOT NULL CHECK (actor_type IN ('visitor','reviewer','system')),
+ payload_sha256 TEXT NOT NULL, -- hash only; payload NEVER stored
+ prev_hash TEXT NOT NULL, -- entry_hash of seq-1; genesis = 64 zeros
+ entry_hash TEXT NOT NULL UNIQUE, -- SHA-256(prev_hash || seq || event_type || payload_sha256 || created_at)
+ created_at TEXT NOT NULL
 );
 CREATE INDEX idx_audit_case ON audit_events (case_id, seq);
 
 CREATE TABLE waitlist (
-  id           TEXT PRIMARY KEY,
-  email        TEXT NOT NULL UNIQUE,              -- PII (not PHI): consent + notice required; never case content
-  consent_at   TEXT NOT NULL,
-  source       TEXT NOT NULL DEFAULT 'landing',
-  status       TEXT NOT NULL DEFAULT 'waiting'
-               CHECK (status IN ('waiting','invited','unsubscribed','deleted')),
-  created_at   TEXT NOT NULL
+ id TEXT PRIMARY KEY,
+ email TEXT NOT NULL UNIQUE, -- PII (not PHI): consent + notice required; never case content
+ consent_at TEXT NOT NULL,
+ source TEXT NOT NULL DEFAULT 'landing',
+ status TEXT NOT NULL DEFAULT 'waiting'
+ CHECK (status IN ('waiting','invited','unsubscribed','deleted')),
+ created_at TEXT NOT NULL
 );
 
 CREATE TABLE idempotency_keys (
-  key          TEXT PRIMARY KEY,                  -- client-supplied Idempotency-Key
-  route        TEXT NOT NULL,
-  request_sha256 TEXT NOT NULL,                   -- same key + different body = 409 (§6.4)
-  response_status INTEGER NOT NULL,
-  response_body_json TEXT NOT NULL,               -- synthetic response only; no visitor text beyond case ids/status
-  created_at   TEXT NOT NULL,
-  expires_at   TEXT NOT NULL                      -- 24h (§6.4)
+ key TEXT PRIMARY KEY, -- client-supplied Idempotency-Key
+ route TEXT NOT NULL,
+ request_sha256 TEXT NOT NULL, -- same key + different body = 409 (§6.4)
+ response_status INTEGER NOT NULL,
+ response_body_json TEXT NOT NULL, -- synthetic response only; no visitor text beyond case ids/status
+ created_at TEXT NOT NULL,
+ expires_at TEXT NOT NULL -- 24h (§6.4)
 );
 ```
 
@@ -485,15 +485,15 @@ the questions the design must answer *after* it, with vendor/legal facts in
 hand (free-stack §3):
 
 1. BAAs signed with every vendor storing/processing/transmitting PHI
-   (hosting, database, AI, email, monitoring) — paid HIPAA-eligible plans.
+ (hosting, database, AI, email, monitoring) — paid HIPAA-eligible plans.
 2. Security review (doc 07): encryption in transit/at rest, least-privilege
-   access, SSO/MFA, RBAC (front desk / nurse / reviewer / admin),
-   append-only audit with defined retention, backups + restore tests,
-   incident response, vulnerability management.
+ access, SSO/MFA, RBAC (front desk / nurse / reviewer / admin),
+ append-only audit with defined retention, backups + restore tests,
+ incident response, vulnerability management.
 3. Clinic agreement: covered-entity/business-associate roles, data
-   ownership, retention/deletion, breach notification.
+ ownership, retention/deletion, breach notification.
 4. Clinical safety: urgent-escalation recall measured on a real eval set,
-   human gate enforced in code, shadow-mode rollout (doc 06).
+ human gate enforced in code, shadow-mode rollout (doc 06).
 5. Legal/insurance: employer side-project policy, entity, liability cover.
 6. Budget approved by Divya from real quotes.
 
@@ -530,32 +530,32 @@ identifiers. Adding one is a new decision, not an iteration.
 ### 6.2 Example payloads (synthetic only)
 
 ```json
-// POST /api/v1/triage  →
+// POST /api/v1/triage →
 { "synthetic_ack": true,
-  "text": "SYNTHETIC MESSAGE\nI need to reschedule my appointment and ask about a prior auth denial." }
+ "text": "SYNTHETIC MESSAGE\nI need to reschedule my appointment and ask about a prior auth denial." }
 
 // 201 ←
 { "case_id": "…uuid…", "category": "billing_priorauth", "priority": "P2",
-  "route_to": "front_desk", "draft_reply": "[DRAFT reply - human review] …",
-  "flags": [], "engine": "mock", "status": "draft" }
+ "route_to": "front_desk", "draft_reply": "[DRAFT reply - human review] …",
+ "flags": [], "engine": "mock", "status": "draft" }
 ```
 
 ```json
-// POST /api/v1/prior-auth/cases  →
+// POST /api/v1/prior-auth/cases →
 { "synthetic_ack": true,
-  "text": "SYNTHETIC CASE\nPayer: Example Health Plan\nService: MRI lumbar spine\nCPT: 72148\n…\nMember ID: SYN-1001\n",
-  "attached": ["clinical_notes","order","eligibility_check","payer_policy_excerpt"] }
+ "text": "SYNTHETIC CASE\nPayer: Example Health Plan\nService: MRI lumbar spine\nCPT: 72148\n…\nMember ID: SYN-1001\n",
+ "attached": ["clinical_notes","order","eligibility_check","payer_policy_excerpt"] }
 
 // 201 ← (abridged)
 { "case_id": "…uuid…", "status": "draft", "flags": [],
-  "extraction": { "cpt": {"value": "72148", "citation": "line 4: CPT: 72148"}, "…": {} },
-  "checklist": {"complete": true, "score": 100, "missing_fields": [], "missing_docs": []},
-  "draft": "Dear Example Health Plan, … [DRAFT - human review required]",
-  "engine": "mock" }
+ "extraction": { "cpt": {"value": "72148", "citation": "line 4: CPT: 72148"}, "…": {} },
+ "checklist": {"complete": true, "score": 100, "missing_fields": [], "missing_docs": []},
+ "draft": "Dear Example Health Plan, … [DRAFT - human review required]",
+ "engine": "mock" }
 ```
 
 ```json
-// POST /api/v1/prior-auth/cases/{id}/approve  →
+// POST /api/v1/prior-auth/cases/{id}/approve →
 { "reviewer": "Demo Reviewer", "decision": "approved" }
 // 200 ← { "case_id": "…", "status": "approved", "approval": {"reviewer": "Demo Reviewer", "approved_at": "…UTC…"} }
 ```
@@ -566,8 +566,8 @@ Uniform envelope; **error responses never echo visitor text**:
 
 ```json
 { "error": { "code": "SYNTHETIC_ONLY_VIOLATION",
-             "message": "This demo accepts synthetic text only. Remove anything that looks like real patient information and label the text SYNTHETIC.",
-             "request_id": "…uuid…", "details": {"flags": ["pii:phone"]} } }
+ "message": "This demo accepts synthetic text only. Remove anything that looks like real patient information and label the text SYNTHETIC.",
+ "request_id": "…uuid…", "details": {"flags": ["pii:phone"]} } }
 ```
 
 | HTTP | Code | When |
@@ -585,41 +585,41 @@ Uniform envelope; **error responses never echo visitor text**:
 ### 6.4 Auth, rate limits, idempotency **[RECOMMENDATION]**
 
 - **Auth:** public synthetic-demo routes are anonymous (D10) and therefore
-  carry the strictest guard + rate limits. Any admin/saved-cases surface
-  sits behind Cloudflare Access with demo accounts only. Stage C identity
-  (SSO/MFA/RBAC) is designed only after the BAA gate (§5.4). API keys, if
-  ever issued for the demo, are server-side secrets — never in browser
-  code — and are revocable in the kill switch (§13.2).
+ carry the strictest guard + rate limits. Any admin/saved-cases surface
+ sits behind Cloudflare Access with demo accounts only. Stage C identity
+ (SSO/MFA/RBAC) is designed only after the BAA gate (§5.4). API keys, if
+ ever issued for the demo, are server-side secrets — never in browser
+ code — and are revocable in the kill switch (§13.2).
 - **Rate limits (proposed starting caps, tune from PostHog counts):**
-  triage 30/min/IP, prior-auth create 10/min/IP, approve/export 30/min/IP,
-  waitlist 5/hour/IP, health exempt. Purpose: a bot must not burn the
-  100k requests/day Workers free allowance or the Groq quota (free-stack
-  §8.4). Limits are enforced in the Function; the counter store (D1 vs
-  edge) is an implementation detail verified at build time — the caps and
-  the 429 contract are the decision.
+ triage 30/min/IP, prior-auth create 10/min/IP, approve/export 30/min/IP,
+ waitlist 5/hour/IP, health exempt. Purpose: a bot must not burn the
+ 100k requests/day Workers free allowance or the Groq quota (free-stack
+ §8.4). Limits are enforced in the Function; the counter store (D1 vs
+ edge) is an implementation detail verified at build time — the caps and
+ the 429 contract are the decision.
 - **Idempotency:** `Idempotency-Key` (UUID) **required** on every POST.
-  Same key + same body hash within 24h replays the stored response; same
-  key + different body → `409 IDEMPOTENCY_CONFLICT`. This makes double-
-  clicks and retries safe, including approve/export.
+ Same key + same body hash within 24h replays the stored response; same
+ key + different body → `409 IDEMPOTENCY_CONFLICT`. This makes double-
+ clicks and retries safe, including approve/export.
 - **CORS / headers:** same-origin only (no wildcard CORS); security
-  headers (`Content-Security-Policy` without external origins,
-  `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`,
-  frame protection) set on site + API (§11 S-19 verifies).
+ headers (`Content-Security-Policy` without external origins,
+ `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`,
+ frame protection) set on site + API (§11 S-19 verifies).
 
 ### 6.5 Synthetic-only guard (server-side, every mutating route)
 
 In order, before any storage, engine call, or third-party call:
 
 1. `Content-Type: application/json`; body size caps (triage text ≤ 8,000
-   chars, prior-auth text ≤ 20,000 chars — **[RECOMMENDATION]** starting
-   caps, generous vs. the synthetic examples **[FACT]**).
+ chars, prior-auth text ≤ 20,000 chars — **[RECOMMENDATION]** starting
+ caps, generous vs. the synthetic examples **[FACT]**).
 2. `synthetic_ack: true` required; text must contain the `SYNTHETIC`
-   label (mirrors `validation.py` **[FACT]**).
+ label (mirrors `validation.py` **[FACT]**).
 3. PII-pattern + prompt-injection scan (expanded set, §11 S-17). Any hit →
-   `422`, text **not stored, not logged, not sent to Groq/Sentry/PostHog**;
-   only a hash-only `guard_rejected` audit event + count.
+ `422`, text **not stored, not logged, not sent to Groq/Sentry/PostHog**;
+ only a hash-only `guard_rejected` audit event + count.
 4. `member_id`, if present, must match `SYN-[0-9]+` (extractor already
-   enforces **[FACT]**; schema CHECK repeats it, §5.2).
+ enforces **[FACT]**; schema CHECK repeats it, §5.2).
 5. Only then: rules/Groq, persistence (if approved feature), audit write.
 
 The browser-side block is UX; this guard is the control. A request that
@@ -629,7 +629,7 @@ bypasses the browser gets the same refusal.
 ## 7. ADR table — tool/service decisions
 
 Free limits/costs below are quoted **only** from
-[free-stack-and-deployment-plan.md](free-stack-and-deployment-plan.md)
+free-stack-and-deployment-plan.md
 (verified December 2026, official URLs there). Re-verify on signup day.
 "Cost" for every Stage B pick is $0 within those limits, hard-capped.
 
@@ -655,58 +655,57 @@ Free limits/costs below are quoted **only** from
 ## 8. Architecture principles **[RECOMMENDATION]**
 
 1. **Static-first, backend only for named shared state.** The demo must
-   work with the API, database, and AI all down (free-stack §4).
+ work with the API, database, and AI all down (free-stack §4).
 2. **Safety logic is domain logic.** Validation flags, citations, checklist,
-   and the approval gate live in the core rules and are re-enforced at the
-   API and schema layers — never only in the UI.
+ and the approval gate live in the core rules and are re-enforced at the
+ API and schema layers — never only in the UI.
 3. **Synthetic-only by construction.** Labels, guards, schema CHECKs, and
-   absent PHI columns; a rule that depends on everyone remembering it is
-   not a control.
+ absent PHI columns; a rule that depends on everyone remembering it is
+ not a control.
 4. **Hash-only audit, counts-only telemetry.** If a signal would be
-   sensitive in Stage C, it is not collected in Stage B either (§10).
+ sensitive in Stage C, it is not collected in Stage B either (§10).
 5. **One vendor core, removable satellites.** Cloudflare for site/API/DB;
-   Groq/PostHog/Sentry/Resend each deletable without touching the core.
+ Groq/PostHog/Sentry/Resend each deletable without touching the core.
 6. **Portable contracts.** REST (§6) + SQLite-shaped schema (§5.2) +
-   single-file demo keep every Stage B pick reversible (ADR table, §7).
+ single-file demo keep every Stage B pick reversible (ADR table, §7).
 7. **Gates over momentum.** Signup, spend, publish, and clinic steps wait
-   for Divya / the BAA gate even when a free tier makes them one click away.
+ for Divya / the BAA gate even when a free tier makes them one click away.
 
 ## 9. Development standards **[RECOMMENDATION]**
 
 - **One phase at a time, small reviewable change** (SKILLS.md agent loop
-  **[FACT]**): read docs 01–04 before coding a feature; reuse existing
-  helpers; **no new dependency without asking** (license, maintenance,
-  supply-chain check per SECURITY.md **[FACT]**).
+ **[FACT]**): read docs 01–04 before coding a feature; reuse existing
+ helpers; **no new dependency without asking** (license, maintenance,
+ supply-chain check per SECURITY.md **[FACT]**).
 - **Python core stays stdlib-only** until Divya approves otherwise; tests
-  via `python3 -m unittest discover -s tests` (14 today **[FACT]**).
+ via `python3 -m unittest discover -s tests` (14 today **[FACT]**).
 - **TypeScript (Stage B):** strict mode; no framework for the landing/demo
-  (standalone HTML lineage); Functions code in `functions/api/v1/…` with
-  shared rules in one module; zero runtime dependencies at first — every
-  added dependency needs the SECURITY.md review + a §11 checklist update.
+ (standalone HTML lineage); Functions code in `functions/api/v1/…` with
+ shared rules in one module; zero runtime dependencies at first — every
+ added dependency needs the SECURITY.md review + a §11 checklist update.
 - **Parity contract:** the TS rules port must pass golden-vector tests
-  generated from the Python core (same inputs → same category/priority/
-  route, extraction values+citations, checklist, flags, gate behaviour).
-  Python is the reference; TS drift fails CI, not production.
+ generated from the Python core (same inputs → same category/priority/
+ route, extraction values+citations, checklist, flags, gate behaviour).
+ Python is the reference; TS drift fails CI, not production.
 - **Schemas are contracts:** tighten `schemas/*.schema.json` (L2) before
-  freezing §6; validate API request/response fixtures against them in
-  tests; version breaking changes (`/api/v2`), never silently mutate v1.
+ freezing §6; validate API request/response fixtures against them in
+ tests; version breaking changes (`/api/v2`), never silently mutate v1.
 - **Prompts are versioned** (`prompts/*-v1.md` **[FACT]**); any prompt or
-  model change runs evals before/after and ships only with no regression
-  (doc 08); prompt version is recorded on every AI-produced row (§5.2).
+ model change runs evals before/after and ships only with no regression
+ (doc 08); prompt version is recorded on every AI-produced row (§5.2).
 - **Citation rule in code:** an extraction field without a citation is
-  `null` + flagged. LLM output failing citation/shape checks is discarded
-  to the mock result, never repaired by inventing values.
+ `null` + flagged. LLM output failing citation/shape checks is discarded
+ to the mock result, never repaired by inventing values.
 - **Definition of done:** tests + demo + evals run with proof attached;
-  docs 05/10 + CHANGELOG updated in the same change; security checklist
-  (§11) re-checked — new surface = new checklist row with owner/trigger/
-  verification, or the change doesn't merge.
+ docs 05/10 + CHANGELOG updated in the same change; security checklist
+ (§11) re-checked — new surface = new checklist row with owner/trigger/
+ verification, or the change doesn't merge.
 - **Accessibility/performance budget (demo):** keyboard-operable demo,
-  labelled synthetic warnings readable without colour alone, single-file
-  page kept tens-of-KB scale with no external assets **[FACT: current
-  `overview.html` shape]**; any regression is a deliberate decision.
+ labelled synthetic warnings readable without colour alone, single-file
+ page kept tens-of-KB scale with no external assets ****; any regression is a deliberate decision.
 - **Git:** private repo **[FACT]**; local history is the full record,
-  snapshot pushes only as Divya directs; no auto-merge/deploy/publish
-  without Divya's approval (SKILLS.md hard rules **[FACT]**).
+ snapshot pushes only as Divya directs; no auto-merge/deploy/publish
+ without Divya's approval (SKILLS.md hard rules **[FACT]**).
 
 ## 10. Logging & observability — no-PHI by construction
 
@@ -899,20 +898,20 @@ Tim's picks are in §0. Divya closes each by approving or changing it;
 gated actions (signup/spend/publish/clinic) wait for that word.
 
 1. **Stack:** Cloudflare Pages + Functions (TS) + D1-when-needed, Python
-   core retained (D1–D3, D5) — or Supabase/Netlify alternative?
+ core retained (D1–D3, D5) — or Supabase/Netlify alternative?
 2. **Publish:** synthetic demo on Cloudflare Pages in the week of
-   2026-12-28 session — named-people-only link first (recommended,
-   free-stack §10.7) or public immediately? Custom domain now or
-   `*.pages.dev` first?
+ 2026-12-28 session — named-people-only link first (recommended,
+ free-stack §10.7) or public immediately? Custom domain now or
+ `*.pages.dev` first?
 3. **Waitlist/feedback** in Stage B, or demo-only? (Drives D3/D8, S-23/S-25.)
 4. **Live-AI (Groq) toggle**, or rules-mock only until evals are stronger?
-   (Recommended: mock-only at first publish; Groq as a later, separate
-   approval with S-24 evidence.)
+ (Recommended: mock-only at first publish; Groq as a later, separate
+ approval with S-24 evidence.)
 5. **Analytics/monitoring from day one**, or add when traffic exists?
-   (Recommended: PostHog after first share, Sentry with Functions — D6/D7.)
+ (Recommended: PostHog after first share, Sentry with Functions — D6/D7.)
 6. **Account access:** who besides Divya holds recovery access (S-20)?
 7. **Hours split** across QA + Clinic + Tiroo, and FDE discovery interviews
-   (doc 03) timing — product pacing, recorded in doc 10.
+ (doc 03) timing — product pacing, recorded in doc 10.
 
 Explicitly **not** pending, because they are hard rules, not choices:
 synthetic-only, no PHI on free tiers, human approval gate, no auto-submit,
@@ -921,7 +920,7 @@ hash-only audit, no employer IP/data.
 ---
 
 *Written 2026-12-24. Free-tier facts are quoted only from
-[free-stack-and-deployment-plan.md](free-stack-and-deployment-plan.md);
+free-stack-and-deployment-plan.md;
 re-verify every limit on the day of any signup and update both files.
 Next review: the week-of-2026-12-28 laptop session with Divya, or earlier
 if any §14 trigger fires.*

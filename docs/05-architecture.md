@@ -1,13 +1,13 @@
 # 05 — Architecture
 
 
-**Deep reference:** [Technical architecture](technical-architecture.md) —
+**Deep reference:** Technical architecture —
 component/data-flow/sequence diagrams, current model, proposed Stage B D1
 schema (SQL), proposed REST API contracts, ADR table per tool/service, dev
 standards, no-PHI logging/observability, zero-loose-ends security checklist,
 deployment stages A/B/C, scaling/compliance triggers, failure modes.
 Labels there: **FACT / RECOMMENDATION / DECISION PENDING DIVYA**.
-Free-tier limits: [free-stack-and-deployment-plan.md](free-stack-and-deployment-plan.md) only.
+Free-tier limits: free-stack-and-deployment-plan.md only.
 
 ## Flow
 
@@ -19,18 +19,18 @@ complete packet) → export + hash-only audit. No auto-submit, ever.
 ## Components (starter, stdlib only) — Stage A [FACT]
 
 - `src/pacopilot/` — validation, triage, extraction, checklist, approval
-  gate, audit log (SHA-256, payload hashed never stored), pipeline, evals.
-  14 tests passing; synthetic only; $0; nothing deployed/published.
+ gate, audit log (SHA-256, payload hashed never stored), pipeline, evals.
+ 14 tests passing; synthetic only; $0; nothing deployed/published.
 - `schemas/` — JSON schemas for case, triage, extraction, checklist,
-  approval, audit records (loose today; tightening gated in
-  technical-architecture §11 S-15).
+ approval, audit records (loose today; tightening gated in
+ technical-architecture §11 S-15).
 - `prompts/` — versioned prompt templates (mock extraction in starter; LLM
-  behind extractor interface later, synthetic only).
+ behind extractor interface later, synthetic only).
 - `evals/golden/` — 8 prior-auth + 4 triage synthetic golden cases.
 - `scripts/demo.py`, `scripts/run_evals.py` — demo (export blocked
-  pre-approval) and eval smoke run, no installs.
+ pre-approval) and eval smoke run, no installs.
 - `docs/overview.html` — standalone landing + interactive synthetic demo,
-  no external assets.
+ no external assets.
 
 ## Recommended Stage B (public synthetic demo) — pending Divya
 
@@ -49,7 +49,7 @@ for Stage B). Full rationale/reversibility: technical-architecture §0, §7.
 No PHI schema or vendor chosen. Real PHI only after the HIPAA/BAA gate
 (BAAs, security review, clinic agreement, clinical safety, legal/insurance,
 Divya-approved budget): free-stack §3, technical-architecture §5.4/§13.3,
-docs [06](06-production-readiness.md) and [07](07-security-and-compliance.md).
+docs 06 and 07.
 **No real PHI on free tiers, ever.**
 
 

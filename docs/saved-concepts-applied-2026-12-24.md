@@ -6,27 +6,27 @@ gate and hash-chained audit unchanged. No signups/spending/installs from this pa
 
 ## Considered list
 1. AI automation roadmap reel — applied: inbox intake→triage→route→notify workflow,
-   local-model vs API eval for privacy/cost, Docker packaging later, failure testing
-   explicit in every demo.
+ local-model vs API eval for privacy/cost, Docker packaging later, failure testing
+ explicit in every demo.
 2. AI code-quality skills reel — applied: verification-before-merge pattern, strict
-   review gates; in clinic terms: cited extraction + completeness checklist must pass
-   before a packet can be approved.
+ review gates; in clinic terms: cited extraction + completeness checklist must pass
+ before a packet can be approved.
 3. 24 Claude plugins/skills/MCPs — applied: shortlist only where it serves triage/packet
-   quality, license/terms checked first, no PHI to any plugin/MCP.
+ quality, license/terms checked first, no PHI to any plugin/MCP.
 4. Free coding-agent tools / token routing — applied: provider fallback + cost
-   engineering as FDE angle; synthetic data only to free providers, keys in vault.
+ engineering as FDE angle; synthetic data only to free providers, keys in vault.
 5. Free Claude Code — corrected AGPL-3.0-only; synthetic-only experiment, never foundation.
 6. OpenCode idea — applied: provider-agnostic harness recommendation; Divya decides.
 7. @youraveragetechbro build-in-public — applied: honest demo storytelling with synthetic
-   clinic day-in-the-life, hook-first landing/demo; claims unverified, none repeated as fact.
+ clinic day-in-the-life, hook-first landing/demo; claims unverified, none repeated as fact.
 8. Apify/Composio video — applied cautiously: connector pattern for future EHR/payer
-   integrations behind BAA + approval; no scraping, no PHI, terms respected.
+ integrations behind BAA + approval; no scraping, no PHI, terms respected.
 9. Hook-formats reel — applied to landing/demo: first-3-seconds pain hook (hours lost to
-   prior auth, cited survey figures only), no fear clickbait for clinics/patients.
+ prior auth, cited survey figures only), no fear clickbait for clinics/patients.
 10. Instagram AI-agent channel reel — applied: “nothing goes out without human yes” =
-    approval gate + audit log; no auto-submit to payers, ever.
+ approval gate + audit log; no auto-submit to payers, ever.
 11. Facebook prompt-bank save — applied as versioned, reviewed prompt templates for
-    triage/draft replies; stop-motion/workout/travel saves not product-relevant.
+ triage/draft replies; stop-motion/workout/travel saves not product-relevant.
 12. Tiroo animation/stickman/curiosity saves — not clinic-relevant; not imported.
 
 ## Next-plan hooks

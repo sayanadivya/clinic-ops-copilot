@@ -7,9 +7,9 @@
 
 ## Executive summary
 
-Small clinics (roughly 5–50 providers) lose staff hours to two workflows: an unprioritised shared inbox, and prior-auth / denial paperwork. Evidence, problem statements, and how each module resolves them: [02 — User problems and solutions](02-user-problems-and-solutions.md). Who the users are and how to interview them: [03 — User personas and interview guide](03-user-personas-and-interview-guide.md).
+Small clinics (roughly 5–50 providers) lose staff hours to two workflows: an unprioritised shared inbox, and prior-auth / denial paperwork. Evidence, problem statements, and how each module resolves them: 02 — User problems and solutions. Who the users are and how to interview them: 03 — User personas and interview guide.
 
-**Product:** Clinic Ops Copilot = (1) inbox triage, (2) prior-auth/denial packet builder, one shared safety system (human approval gate, citations, audit log). Requirements: [04](04-product-requirements.md).
+**Product:** Clinic Ops Copilot = (1) inbox triage, (2) prior-auth/denial packet builder, one shared safety system (human approval gate, citations, audit log). Requirements: 04.
 
 ## Business model (later — portfolio first)
 
