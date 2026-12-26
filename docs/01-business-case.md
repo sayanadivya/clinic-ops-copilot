@@ -1,6 +1,5 @@
 # 01 — Business Case
 
-> **Clinic Ops Copilot docs:** [01 Business case](01-business-case.md) · [02 Problems & solutions](02-user-problems-and-solutions.md) · [03 Personas & interviews](03-user-personas-and-interview-guide.md) · [04 Product requirements](04-product-requirements.md) · [05 Architecture](05-architecture.md) · [06 Production readiness](06-production-readiness.md) · [07 Security & compliance](07-security-and-compliance.md) · [08 Evaluation plan](08-evaluation-plan.md) · [09 Demo script](09-demo-script.md) · [10 Decisions](10-decisions.md)
 
 **Date:** 2026-12-24 · **Owner:** Divya Sayana · **Status:** Portfolio-first FDE product, synthetic data only
 **One line:** A human-gated copilot for small clinics that triages the clinic inbox and builds prior-auth / denial packets — so staff spend time on patients, not paperwork.
