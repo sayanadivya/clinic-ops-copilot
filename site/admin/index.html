@@ -1,7 +1,26 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Clinic Ops Copilot — Admin</title>
-<style>body{font-family:system-ui;background:#07111f;color:#e6f1ff;padding:24px;max-width:1000px;margin:auto}.card{background:#0d1b2e;padding:20px;border-radius:16px;margin:16px 0}.layer{display:flex;justify-content:space-between;gap:12px;background:#123a63;border:1px solid #2dd4bf;padding:12px 16px;border-radius:12px;margin:8px 0}.layer span{color:#bcd}input{padding:12px;border-radius:10px;border:0;width:60%}button{background:#2dd4bf;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}a{color:#2dd4bf}</style></head><body>
-<p><a href="/">← Live demo</a> · <a href="/how-built/">How I built it</a></p><h1>Clinic Ops Copilot — Admin</h1><p>Divya only · architecture, evals, logs, DB, alerts, monitoring</p>
-<div class="card"><div class="layer"><b>Client</b><span>Browser UI</span></div><div class="layer"><b>Edge</b><span>Cloudflare Pages + Functions</span></div><div class="layer"><b>AI</b><span>Groq / engine + human gate</span></div><div class="layer"><b>Data</b><span>Supabase Postgres</span></div><div class="layer"><b>Observability</b><span>Logs · PostHog · Evals · Monitoring</span></div><div class="layer"><b>Delivery</b><span>GitHub → Cloudflare</span></div></div>
-<div class="card"><input type="password" id="pw" placeholder="Admin password"> <button onclick="unlock()">Unlock docs</button><p id="msg"></p></div><div id="docs"></div>
+<style>:root{--ink:#14202f;--muted:#5a6b7d;--line:#dde5ee;--bg:#f4f7fb;--navy:#0f2a4a;--teal:#0e7c86;--soft:#e6f4f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+header{background:linear-gradient(135deg,#0a1f3a,#123a63 55%,#0e7c86 135%);color:#fff;padding:48px 22px 36px}
+.inner,.wrap{max-width:1060px;margin:auto}.wrap{padding:26px 22px 60px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:#9fd8dc;margin:0 0 10px}h1{font-size:clamp(30px,4.5vw,46px);margin:0 0 10px;line-height:1.1}.lede{color:#d7e6f5;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(15,42,74,.07);padding:22px 24px;margin:0 0 18px}
+h2{color:var(--navy);margin:0 0 14px}.layer{display:flex;justify-content:space-between;gap:14px;background:var(--soft);border:1px solid var(--line);padding:13px 16px;border-radius:12px;margin:9px 0}.layer b{color:var(--navy)}.layer span{color:var(--muted);text-align:right}
+input{padding:12px 14px;border-radius:999px;border:1px solid var(--line);width:min(420px,65%);font:inherit}
+button{background:var(--teal);color:#fff;border:0;padding:12px 22px;border-radius:999px;font-weight:700;cursor:pointer;font:inherit}button:hover{background:#0a646d}
+.small{color:var(--muted);font-size:14px}</style></head><body>
+<header><div class="inner"><p class="eyebrow">ADMIN · DIVYA ONLY</p><h1>Clinic Ops Copilot — Admin</h1><p class="lede">Architecture, evals, logs, database, alerts and monitoring.</p></div></header>
+<div class="wrap"><p><a href="/">← Live demo</a> · <a href="/how-built/">How I built it</a></p>
+<div class="card"><h2>Architecture</h2>
+<div class="layer"><b>1 · Client</b><span>Browser UI — queue, packet, approval</span></div>
+<div class="layer"><b>2 · Edge / Hosting</b><span>Cloudflare Pages + Functions</span></div>
+<div class="layer"><b>3 · AI</b><span>Groq LLM + human approval gate</span></div>
+<div class="layer"><b>4 · Data</b><span>Supabase Postgres — runs, audit log</span></div>
+<div class="layer"><b>5 · Observability</b><span>Logs · PostHog · Evals · Alerts · Monitoring</span></div>
+<div class="layer"><b>6 · Delivery</b><span>GitHub → Cloudflare Pages</span></div></div>
+<div class="card"><h2>Unlock docs</h2><p class="small">Full product documentation, same standard as AI QA Assistant admin.</p>
+<input type="password" id="pw" placeholder="Admin password"> <button onclick="unlock()">Unlock docs</button><p id="msg" class="small"></p></div>
+<div id="docs"></div></div>
 <script>async function unlock(){const r=await fetch("/api/admin-docs",{method:"POST",headers:{"x-admin-password":document.getElementById("pw").value}});if(!r.ok){document.getElementById("msg").textContent=r.status===503?"Admin password secret not set yet in Cloudflare.":"Wrong password.";return;}document.open();document.write(await r.text());document.close();}</script>
 </body></html>
