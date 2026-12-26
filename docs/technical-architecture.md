@@ -18,22 +18,6 @@
 > [10 Decisions](10-decisions.md) · [SECURITY.md](../SECURITY.md) ·
 > [Overview / demo](overview.html)
 
-## How to read this document
-
-- **[FACT]** — true of the repo or verified in the free-stack plan today.
-  Free-tier limits are quoted **only** from
-  [free-stack-and-deployment-plan.md](free-stack-and-deployment-plan.md)
-  (verified against official provider pages, December 2026); they are not
-  re-researched here and must be re-checked on the day of any signup.
-- **[RECOMMENDATION]** — tim's single best decision, per Divya's
-  "Make bestest decision Tim" instruction. One clear pick per question,
-  with rationale and reversibility. A recommendation is **not** an approval
-  to sign up, spend, publish, or contact a clinic.
-- **[DECISION PENDING DIVYA]** — only Divya can close this. Where tim has a
-  recommendation, it is stated so Divya can approve or change it in one
-  word; until she does, the gated action does not happen.
-
----
 
 ## 0. The recommended decisions (one pick each)
 

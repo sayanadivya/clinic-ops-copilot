@@ -1,7 +1,6 @@
 # 02 — User Problems and Solutions
 
 
-**How to read:** **[Fact]** = sourced evidence. **[Estimate]** = judgement or illustrative math — not measured. **[Decision]** = Divya's choice. Synthetic data only; no PHI, no employer IP, no auto-submit.
 
 ## 1. The problem, in plain words
 
@@ -13,7 +12,7 @@ Patient messages, refill requests, billing questions, scheduling, lab questions,
 ### Problem B — Prior authorization + claim denials
 Before many services, staff must prove to the payer that care is covered: gather notes, codes, dates, policy criteria, fax a packet, track status, and appeal denials with more documents. It is repetitive, deadline-driven, and error-prone — one missing document restarts the clock.
 
-**Evidence [Fact]:**
+**Evidence :**
 - AMA 2025 survey (1,000 physicians): average **40 prior auths per physician per week**, **13 hours/week** of physician + staff time, **40%** employ staff exclusively for prior auth, **95%** say it delays necessary care, **79%** report patient abandonment, **32%** say requests are often/always denied [S-PA1].
 - MGMA / Insight Health spring 2026 (300+ practice leaders, vendor-sponsored): **64%** say fax is not integrated with EHR/PM; referrals and prior-auth/payer documents rank top-3 burdens for ~73–75%; scheduling, referral intake, and fax sorting are top automation wishes [S-PA2].
 - Experian State of Claims (vendor survey): ~**40–41%** of providers report ≥10% of claims denied; **89%** say reducing denials is a 2026 priority [S-DEN1]. Secondary/vendor sources put denial rework at **$25–$181 per denial** — treat as a range, not a precise figure [S-DEN2].
@@ -68,7 +67,7 @@ Synthetic fax/denial text in → cited extraction (patient/service/codes/dates, 
 | Denial appeal | Letter from scratch | Draft from denial + evidence |
 | Accountability | Memory / spreadsheet | Audit log, named approver |
 
-**Illustrative value math [Estimate, not a promise]:** If a clinic spends 13 h/week/physician on prior auth [Fact, S-PA1] and the copilot removes even 30% of hunting/retyping time, that is ~4 h/week/physician returned. At a blended $30/h staff cost [Estimate], ~$120/week/physician, ~$6k/year/physician — before counting fewer denials or faster care. Validate every input in discovery; do not quote as ROI until measured in a shadow pilot.
+**Illustrative value math [Estimate, not a promise]:** If a clinic spends 13 h/week/physician on prior auth [Fact, S-PA1] and the copilot removes even 30% of hunting/retyping time, that is ~4 h/week/physician returned. At a blended $30/h staff cost , ~$120/week/physician, ~$6k/year/physician — before counting fewer denials or faster care. Validate every input in discovery; do not quote as ROI until measured in a shadow pilot.
 
 ---
 

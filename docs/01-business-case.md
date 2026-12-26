@@ -4,7 +4,6 @@
 **Date:** 2026-12-24 · **Owner:** Divya Sayana · **Status:** Portfolio-first FDE product, synthetic data only
 **One line:** A human-gated copilot for small clinics that triages the clinic inbox and builds prior-auth / denial packets — so staff spend time on patients, not paperwork.
 
-**How to read:** **[Fact]** = sourced evidence (citations in [02](02-user-problems-and-solutions.md)). **[Estimate]** = judgement, target, or illustrative math — not measured. **[Decision]** = Divya's choice. No real PHI, no employer IP, no auto-submit, ever.
 
 ## Executive summary
 
@@ -14,8 +13,8 @@ Small clinics (roughly 5–50 providers) lose staff hours to two workflows: an u
 
 ## Business model (later — portfolio first)
 
-**Now [Decision]:** portfolio/FDE artifact, $0 spend, synthetic data, no selling.
-**Later options [Estimate]:** per-provider SaaS subscription for small clinics; per-packet pricing for denial packets as wedge; bundled inbox + prior-auth (same buyer, same gate/audit system). Wedge = small clinics underserved by enterprise tools; denial packets first because pain + ROI are clearest. Market is crowded [Estimate] — differentiation is human-gated trust, citations, and small-clinic workflow fit, not raw AI.
+**Now :** portfolio/FDE artifact, $0 spend, synthetic data, no selling.
+**Later options :** per-provider SaaS subscription for small clinics; per-packet pricing for denial packets as wedge; bundled inbox + prior-auth (same buyer, same gate/audit system). Wedge = small clinics underserved by enterprise tools; denial packets first because pain + ROI are clearest. Market is crowded — differentiation is human-gated trust, citations, and small-clinic workflow fit, not raw AI.
 
 ---
 
@@ -29,7 +28,7 @@ Small clinics (roughly 5–50 providers) lose staff hours to two workflows: an u
 
 ## Success criteria
 
-**Portfolio (6 weeks) [Estimate]:** deployed synthetic demo, golden eval suite with regression gate, before/after case study, discovery notes from ≥3 clinic conversations (or simulated discovery if access is unavailable — labelled as such), demo script that survives FDE interview questions.
+**Portfolio (6 weeks) :** deployed synthetic demo, golden eval suite with regression gate, before/after case study, discovery notes from ≥3 clinic conversations (or simulated discovery if access is unavailable — labelled as such), demo script that survives FDE interview questions.
 **Product (later):** shadow pilot in one clinic, measured hours/packet reduction, urgent recall maintained, draft acceptance >50% [Estimate target], zero unapproved sends.
 
 ---
