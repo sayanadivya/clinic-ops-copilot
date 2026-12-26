@@ -109,3 +109,7 @@ Private/proprietary until Divya decides (see `LICENSE`).
 - [Saved reels/videos concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved reel/video concept reviewed, original adaptations only, rejected items listed.
 
 Human language: [docs/human-language-policy.md](docs/human-language-policy.md) — mandatory labels only, plain wording elsewhere.
+## Links
+- Portfolio: https://sayanadivya.pages.dev
+- AI QA live: https://ai-qa-assistant.pages.dev · admin: https://ai-qa-assistant.pages.dev/admin
+- Clinic live: https://clinic-ops-copilot.pages.dev · admin: https://clinic-ops-copilot.pages.dev/admin
