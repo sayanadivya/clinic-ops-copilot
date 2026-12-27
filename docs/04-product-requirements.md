@@ -52,3 +52,7 @@ Real PHI, EHR/fax/payer integrations (simulated only), auto-submit, voice, billi
 
 ## Current flow
 Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checklist per item -> doctor approval queue -> audit log. Architecture: Cloudflare Pages/Functions, triage/packet engine, Supabase, PostHog, logs/evals/alerts/monitoring.
+
+## How a clinic connects its inbox
+
+Today this is a synthetic demo, so no real inbox is connected. In a real pilot, the clinic connects its shared inbox (Gmail, Outlook, or its EHR inbox) with secure OAuth sign-in — no password is shared. The copilot reads new messages, triages them into the queue, and drafts replies or packets with evidence. Nothing is sent or submitted until a human approves it. Access can be revoked by the clinic at any time, and every action is written to the audit log.
