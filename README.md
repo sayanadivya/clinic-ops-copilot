@@ -112,3 +112,5 @@ Queue filters All/Urgent/Packets, checklist isolation per item, reset clears sta
 
 ## Current flow
 Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checklist per item -> doctor approval queue -> audit log. Architecture: Cloudflare Pages/Functions, triage/packet engine, Supabase, PostHog, logs/evals/alerts/monitoring.
+
+RAG: answers from product docs with sources; Clinic retrieves policy/evidence for packets.
