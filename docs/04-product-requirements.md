@@ -56,3 +56,7 @@ Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checkli
 ## How a clinic connects its inbox
 
 Today this is a synthetic demo, so no real inbox is connected. In a real pilot, the clinic connects its shared inbox (Gmail, Outlook, or its EHR inbox) with secure OAuth sign-in — no password is shared. The copilot reads new messages, triages them into the queue, and drafts replies or packets with evidence. Nothing is sent or submitted until a human approves it. Access can be revoked by the clinic at any time, and every action is written to the audit log.
+
+## Best way for a small clinic to use it
+
+Web app + SSO sign-in + inbox connect. Staff sign in with Google or Microsoft, connect the shared Gmail/Outlook/EHR inbox once, then work the queue in the web app and approve every send. A browser extension beside the EHR is a later, on-demand option.
