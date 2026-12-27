@@ -68,4 +68,4 @@ document.getElementById("packet").innerHTML=`<span class="tag ${m.k}">${tag(m.k)
 function gate(){document.getElementById("approve").disabled=!(sel!==null&&ev1.checked&&ev2.checked&&ev3.checked&&!done.has(sel))}
 function approve(){done.add(sel);const a=document.getElementById("audit");if(done.size===1)a.innerHTML="";a.innerHTML+=`<li>${new Date().toLocaleTimeString()} approved: ${msgs[sel].t} (${msgs[sel].p})</li>`;gate();render()}
 render();
-</script></body></html>
+</script><section class="card" style="margin:22px 0"><h2>Ask the docs (RAG)</h2><p class="sub">Answers from product docs, with sources.</p><input id="ragQ" type="text" placeholder="How does approval work?" style="width:70%;padding:10px;border:1px solid #dde5ee;border-radius:10px"> <button class="btn" onclick="askRag()">Ask</button><p id="ragA" class="small"></p></section><script>async function askRag(){let q=document.getElementById('ragQ').value;let r=await fetch('/api/rag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});let j=await r.json();document.getElementById('ragA').textContent=j.answer+' Sources: '+j.sources.join(', ')}</script></body></html>
