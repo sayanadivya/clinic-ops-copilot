@@ -55,3 +55,7 @@ docs 06 and 07.
 
 ## Current flow
 Inbox -> All/Urgent/Packets queue -> prior-auth/denial/patient packet -> checklist per item -> doctor approval queue -> audit log. Architecture: Cloudflare Pages/Functions, triage/packet engine, Supabase, PostHog, logs/evals/alerts/monitoring.
+
+## Inbox design
+
+Shared inbox → triage queue (urgent first) → open message (patient, summary, evidence links) → packet/reply draft → checklist → human approve → send + audit log.
