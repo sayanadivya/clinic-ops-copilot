@@ -3,7 +3,7 @@ const DOCS=[
  {t:"Synthetic data",x:"Demo uses synthetic data only. No real patients, customers, or employer data."},
  {t:"Access",x:"Best for a small team: web app plus SSO sign-in plus inbox or requirement connect."},
  {t:"Quality",x:"Coverage and evidence are shown per item so a reviewer can check before approving."},
- {t:"Uploads",x:"You can upload Excel, Word, CSV, or TXT files, or paste text. Files stay in your browser."},
+ {t:"Uploads",x:"Clinic messages come from the connected inbox. Supporting documents can be attached as PDF or images for evidence."},
  {t:"Database",x:"Questions are not saved in the database yet. This is a prototype; saving to Supabase is a next step."},
  {t:"Exports",x:"Approved cases export to CSV, Jira, Azure, Selenium .NET, or Playwright YAML scripts."}];
 export async function onRequestPost({request,env}){
