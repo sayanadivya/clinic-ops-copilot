@@ -7,6 +7,6 @@ export async function onRequestPost({request,env}){
  const {q=""}=await request.json().catch(()=>({}));
  const words=q.toLowerCase().split(/\W+/).filter(Boolean);
  const hits=DOCS.map(d=>({d,s:words.filter(w=>(d.t+" "+d.x).toLowerCase().includes(w)).length})).sort((a,b)=>b.s-a.s).slice(0,2);
- let answer=hits.map(h=>h.d.x).join(" ");
+ let answer=hits[0].s?hits.map(h=>h.d.x).join(" "):"I do not have that in the docs yet. Try asking about approval, access, synthetic data, or quality.";
  if(env.GROQ_API_KEY){try{const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+env.GROQ_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"llama-3.1-8b-instant",messages:[{role:"system",content:"Answer only from context, cite titles."},{role:"user",content:"Context:\n"+hits.map(h=>h.d.t+": "+h.d.x).join("\n")+"\nQuestion: "+q}]})});const j=await r.json();answer=j.choices?.[0]?.message?.content||answer;}catch(e){}}
  return Response.json({answer,sources:hits.map(h=>h.d.t)});}
